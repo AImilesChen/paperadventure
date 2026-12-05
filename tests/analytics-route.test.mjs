@@ -114,6 +114,25 @@ test('released analytics separates cookieless statistics from consent-based meas
       const hunt=await browser({search:'?ref=producthunt',referrer:'https://www.producthunt.com/',saved:grant});hunt.analytics.startAnalytics();assert.equal(hunt.scripts.length,4);
       const unknown=await browser({search:'?ref=private-identifier',saved:grant});unknown.analytics.startAnalytics();assert.equal(unknown.scripts.length,0);
     });
+    await t.test('consented visitors can be recorded on known public section links', async () => {
+      for (const [pathname, hash] of [
+        ['/en/occasions/birthday/', '#birthday-games'],
+        ['/en/occasions/christmas/', '#christmas-materials'],
+        ['/zh/occasions/halloween/', '#prepare'],
+      ]) {
+        const f = await browser({ pathname, hash });
+        f.analytics.startAnalytics();
+        assertBasic(f);
+        f.analytics.saveAnalyticsChoice('granted');
+        assert.ok(sources(f).includes('https://www.clarity.ms/tag/yu1afz86dr'));
+        const blocked = await browser({ pathname, hash, search: '?token=private', saved: grant });
+        blocked.analytics.startAnalytics();
+        assert.deepEqual(sources(blocked), []);
+      }
+      const unrelated = await browser({ pathname: '/en/pricing/', hash: '#prepare', saved: grant });
+      unrelated.analytics.startAnalytics();
+      assert.deepEqual(sources(unrelated), []);
+    });
     await t.test('custom events reject free text and use canonical page URLs',async()=>{
       const f=await browser({saved:grant,search:'?utm_source=producthunt'});f.analytics.startAnalytics();
       f.analytics.trackEvent('theme_open',{theme:'dinosaur',email:'private@example.com',idea:'a private story',url:'https://private.example'});
