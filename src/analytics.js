@@ -20,6 +20,11 @@ export const enabledAnalyticsProviders = Object.freeze({
 });
 const consentKey = 'paw-analytics-choice-v3';
 const basicChoiceKey = 'paw-basic-analytics-choice-v1';
+const publicSectionHashes = new Map([
+  ['/en/occasions/birthday/', '#birthday-games'],
+  ['/en/occasions/christmas/', '#christmas-materials'],
+  ['/en/occasions/halloween/', '#prepare'],
+]);
 let sessionChoice = null;
 let sessionBasicChoice = null;
 let basicStarted = false;
@@ -42,7 +47,10 @@ function safeMeasurementUrl(url) {
     if(url.hash&&!new Set(['#ranking-rules','#ranking-join','#ranking-faq','#my-results','#speed-practice','#technique-single','#technique-hidden','#technique-locked','#technique-pair','#sd-levels-explained']).has(url.hash))return false;
     return [...url.searchParams].every(([key,value])=>key==='mode'?['all','speed'].includes(value):key==='level'?/^[1-9][0-9]{0,5}$/.test(value):key==='profile'?value==='1':/^utm_(source|medium|campaign|term|content|id)$/.test(key)&&/^[a-z0-9_-]{1,80}$/i.test(value));
   }
-  if(url.hash)return false;
+  if (url.hash && (
+    url.origin !== 'https://paperadventure.app' ||
+    publicSectionHashes.get(basePath(url.pathname)) !== url.hash
+  )) return false;
   return [...url.searchParams].every(([key,value])=>key==='setting'
     ? /^(home|classroom)$/.test(value)
     : key==='ref' ? value==='producthunt'
