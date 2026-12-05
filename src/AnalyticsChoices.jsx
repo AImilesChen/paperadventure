@@ -23,21 +23,21 @@ export function AnalyticsChoices() {
     setOpen(false);
   }
 
+  function manage() {
+    setBasic(basicAnalyticsAllowed());
+    setOpen(true);
+  }
+
   const footerSlot = document.getElementById('privacy-choices-slot');
   const recordingAvailable = analyticsProviderNames('enhanced').includes('Microsoft Clarity');
-  const prompt = recordingAvailable
-    ? "Help us improve this website. Allow optional analytics and session recordings of clicks, scrolling and navigation on public pages."
-    : "Help us improve this website. Allow optional analytics to measure visits and interactions.";
-  const allowLabel = recordingAvailable ? "Allow analytics and recordings" : "Allow optional analytics";
-  const declineLabel = recordingAvailable ? "Decline analytics and recordings" : "Decline optional analytics";
   return <>
-    {footerSlot && translateUi(createPortal(<button type="button" className="analytics-choice-trigger" aria-haspopup="dialog" onClick={() => {setBasic(basicAnalyticsAllowed());setOpen(true);}}>{translateUi("Privacy settings")}</button>, footerSlot))}
-    {choice === null && !open && <aside className="analytics-consent-banner" aria-label={translateUi("Optional analytics")}>
-      <p>{translateUi(prompt)}</p>
+    {footerSlot && translateUi(createPortal(<button type="button" className="analytics-choice-trigger" aria-haspopup="dialog" onClick={manage}>{translateUi("Privacy settings")}</button>, footerSlot))}
+    {choice === null && <aside className="analytics-consent-banner" aria-label={translateUi("Optional analytics")}>
+      <p>{translateUi("Choose whether to share optional website usage data.")}</p>
       <div className="analytics-banner-actions">
-        <button type="button" aria-label={translateUi(allowLabel)} onClick={() => choose('granted')}>{translateUi(allowLabel)}</button>
-        <button type="button" aria-label={translateUi(declineLabel)} onClick={() => choose('denied')}>{translateUi("Decline")}</button>
-        <a href={localHref("/en/privacy/")}>{translateUi("Privacy policy")}</a>
+        <button type="button" onClick={() => choose('denied')}>{translateUi("Reject")}</button>
+        <button type="button" onClick={() => choose('granted')}>{translateUi("Allow")}</button>
+        <button type="button" aria-haspopup="dialog" onClick={manage}>{translateUi("Manage")}</button>
       </div>
     </aside>}
     {open && <div className="analytics-choice-overlay" role="presentation">
@@ -49,8 +49,8 @@ export function AnalyticsChoices() {
         <p>{translateUi("Private pages are excluded. Change your choice anytime. ")}<a href={localHref("/en/cookies/")}>{translateUi("Privacy details")}</a>.</p>
         <label className="analytics-basic-choice"><input type="checkbox" aria-label={translateUi("Include basic traffic statistics (Ahrefs and Plausible)")} checked={basic} onChange={(event) => setBasic(event.target.checked)} />{translateUi(" Basic traffic statistics")}</label>
         <div className="analytics-choice-actions">
-          <button type="button" className="button-quiet" aria-label={translateUi(declineLabel)} onClick={() => choose('denied')}>{translateUi("Decline")}</button>
-          <button type="button" className="button" onClick={() => choose('granted')}>{translateUi(allowLabel)}</button>
+          <button type="button" className="button-quiet" onClick={() => choose('denied')}>{translateUi("Reject")}</button>
+          <button type="button" className="button" onClick={() => choose('granted')}>{translateUi("Allow")}</button>
         </div>
       </section>
     </div>}

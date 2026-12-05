@@ -898,9 +898,8 @@
   "Plan a Halloween adventure at home": "举办万圣节家庭冒险",
   "Halloween games": "万圣节游戏",
   "A paper-shadow story at home": "纸上故事与家庭合作活动",
-  "Help us improve this website. Allow optional analytics and session recordings of clicks, scrolling and navigation on public pages.": "帮助我们改进网站。你可以选择允许分析和会话录制，记录在公开页面的点击、滚动和页面切换。",
-  "Help us improve this website. Allow optional analytics to measure visits and interactions.": "帮助我们改进网站。你可以选择允许可选分析，用于统计访问和互动。",
-  "Allow analytics and recordings": "允许分析和录制",
-  "Decline analytics and recordings": "拒绝分析和录制",
+  "Choose whether to share optional website usage data.": "你可以选择是否分享网站使用数据。",
+  "Reject": "拒绝",
+  "Manage": "管理",
   "Google Analytics cookies need your permission.": "Google Analytics 需要你的同意才会使用统计 Cookie。"
 }
