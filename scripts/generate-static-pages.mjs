@@ -75,9 +75,10 @@ try {
   // leaves the previous deployment intact rather than publishing guessed stock.
   const [health, catalog] = await Promise.all([publicJson('/api/v1/health'), publicJson('/api/v1/catalog')]);
   const release = publicRelease(health, catalog);
-  const { App } = await server.ssrLoadModule('/src/App.jsx');
+  const { App,prepareFamilyReading } = await server.ssrLoadModule('/src/App.jsx');
   const markupByPath = new Map();
   for (const record of publicPages) {
+    await prepareFamilyReading(record.path);
     assert.ok(!record.indexable||record.seoTranslationComplete,`Missing reviewed SEO translation: ${record.path}`);
     globalThis.window = { location: { pathname: record.path, search: '', origin } };
     const initialPublicRelease = record.indexable ? release : null;

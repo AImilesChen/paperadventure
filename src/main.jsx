@@ -12,7 +12,8 @@ if(locale!=='en'){
   if(!response.ok)throw Error('Language dictionary unavailable');
   registerMessages(locale,await response.json());
 }
-const [{App},{AnalyticsChoices},{startAnalytics,wireAnalyticsEvents}]=await Promise.all([import('./App.jsx'),import('./AnalyticsChoices.jsx'),import('./analytics.js')]);
+const [{App,prepareFamilyReading},{AnalyticsChoices},{startAnalytics,wireAnalyticsEvents}]=await Promise.all([import('./App.jsx'),import('./AnalyticsChoices.jsx'),import('./analytics.js')]);
+await prepareFamilyReading(window.location.pathname);
 wireAnalyticsEvents();
 startAnalytics();
 const root = document.getElementById("root");

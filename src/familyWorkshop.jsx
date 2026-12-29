@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
+import {basePath,routeLocale} from '../shared/locale.mjs';
 import {ArrowRight, Printer, DownloadSimple, Key, Compass, ArrowCounterClockwise} from '@phosphor-icons/react';
 import {currentLocale, localHref} from './i18n/index.mjs';
 import {paths, guidesForFamilies, matchedGames, byId} from '../shared/family-search.mjs';
@@ -37,14 +38,48 @@ function Intro({title,description,icon:Icon}){
   return <header className="fw-intro"><div className="fw-mark"><Icon size={25} weight="duotone"/>Paper Adventure · {say('Print & play','打印即玩')}</div>
     <h1>{title}</h1><p>{description}</p></header>;
 }
-function Article({kind}){
+// Include all editorial text in the static HTML, but only fetch the active language
+// on one of the five family pages. Other routes share just the small link cards.
+const editions={};
+export async function prepareFamilyReading(path){
+  if(!Object.values(paths).includes(basePath(path)))return;
+  const lang=routeLocale(path);
+  if(!editions[lang]){
+    const module=lang==='zh' ? await import('./familyReading.zh.json') : await import('./familyReading.en.json');
+    editions[lang]=module.default;
+  }
+  return editions[lang];
+}
+function ReadingMenu({reading}){
+  if(!reading)return null;
+  return <nav className="fw-index" id="guide-top" aria-label={say('On this page','本页目录')}>
+    <strong>{say('On this page','本页目录')}</strong>
+    <ul>{reading.menu.map((label,i)=><li key={label}>
+      <a href={'#guide-'+i}>{label}</a>
+    </li>)}</ul>
+  </nav>;
+}
+function ReadingSections({reading}){
+  if(!reading)return null;
+  return <div className="fw-reading fw-notes">
+    {reading.sections.map(({title,paragraphs,target,label},i)=>
+      <section key={title} id={'guide-'+(i+1)} tabIndex={-1}>
+        <h2>{title}</h2>
+        {paragraphs.map((text,j)=><p key={j}>{text}</p>)}
+        {target&&<a href={localHref(paths[target]||byId[target]?.path||extra[target])}>{label} →</a>}
+      </section>)}
+    <a href="#guide-top">{say('Back to contents','返回目录')} ↑</a>
+  </div>;
+}
+function Article({kind,reading}){
   const a=articles[kind],image=guidesForFamilies.find(([url])=>url===paths[kind])[1];
   return <article>
     <div className="fw-cover"><div><a href={localHref('/en/guides/')}>{say('All guides','全部攻略')}</a>
       <h1>{say(...a.title)}</h1><p>{say(...a.intro)}</p>
       <small><a href={localHref("/en/about/#how-we-make-it")}>Paper Adventure Workshop</a> · <time dateTime="2026-12-29">{say('29 December 2026','2026年12月29日')}</time></small>
     </div><img src={image} alt={say(...a.alt)}/></div>
-    <div className="fw-reading">{a.steps.map(([en,zh,body,cn,example],i)=>
+    <ReadingMenu reading={reading}/>
+    <div id="guide-0" className="fw-reading">{a.steps.map(([en,zh,body,cn,example],i)=>
       <section key={en}><span className="fw-step" aria-hidden="true">0{i+1}</span>
         <h2>{say(en,zh)}</h2><p>{say(body,cn)}</p>
         {example&&<pre>{example}</pre>}
@@ -54,8 +89,10 @@ function Article({kind}){
         </table>}
       </section>)}
       {a.answer&&<details><summary>{say('Host only • reveal the solution','仅供主持人 · 展开答案')}</summary><p>{say(...a.answer)}</p></details>}
-      <p>{say(...a.choices)}</p>
+
     </div>
+    <ReadingSections reading={reading}/>
+    <div className="fw-reading"><p>{say(...a.choices)}</p></div>
     <NextStories items={a.items} heading={say('Games and materials for this plan','这份方案用到的游戏和材料')}/>
   </article>;
 }
@@ -66,7 +103,7 @@ function Field({label,value,options,onChange}){
   </select></label>;
 }
 const defaults={age:9,players:4,place:'home',budget:'all',prep:'any'};
-function Finder(){
+function Finder({reading}){
   const [filters,set]=useState(defaults);
   const matches=matchedGames(filters);
   const change=k=>v=>{
@@ -101,18 +138,20 @@ function Finder(){
           <strong>{g.paid?say('View the game','查看游戏'):say('Get free materials','领取免费材料')} →</strong></div></a>)}
       </section>
     </div>
-    <div className="fw-reading">
+    <ReadingMenu reading={reading}/>
+    <div className="fw-reading fw-quick" id="guide-0">
       <h2>{say('Which escape room kit works for a rainy day?','下雨天在家玩哪种密室？')}</h2>
       <p>{say('If you have paper and a pencil but no scissors, choose No scissors. The letter mystery needs no cutting. Three other paid games offer alternative print plans without cutting. If the family enjoys crafts, allow all supplies to include the folding city.','只有纸笔时选“不用剪刀”。信件谜案无需裁剪，另外三款付费游戏可选免裁剪方案。喜欢手工的家庭可以选“不限”，把折纸城也包括进来。')}</p>
       <h2>{say('What can a class of 24 play for free?','24人的班级能免费玩什么？')}</h2>
       <p>{say('Choose Classroom and 24 players. For the First Badge activity, arrange four crews of six or six crews of four. The first arrangement uses fewer printed sets. The second gives each pupil more turns handling pieces.','选择课堂和24人。玩第一枚徽章时可分四组，每组六人，或者六组，每组四人。前者打印份数少，后者让每位学生有更多动手机会。')}</p>
     </div>
+    <ReadingSections reading={reading}/>
     <NextStories items={['duo','party','code','hub']}/>
   </>;
 }
 
 const example='LOOK UNDER THE BLUE BOOK';
-function CodeMaker(){
+function CodeMaker({reading}){
   const [text,setText]=useState(example),[mode,setMode]=useState('shift'),[shift,setShift]=useState(3);
   const [size,setSize]=useState('A4'),[reveal,setReveal]=useState(false),[error,setError]=useState(false);
   const clue=makeClue(text,mode,shift);
@@ -156,16 +195,32 @@ function CodeMaker(){
           {reveal&&<p>{clue.message}</p>}</div></>}
       </section>
     </div>
-    <div className="fw-reading">
+    <ReadingMenu reading={reading}/>
+    <div className="fw-reading fw-quick" id="guide-0">
       <h2>{say('Which printable decoder chart should I use?','选哪种解码对照表？')}</h2>
       <p>{say('For a first secret code worksheet, use numbers. Ask one child to say a number and a partner to point to the matching letter. For a birthday scavenger hunt, change the shift for each envelope. Keep the right chart with its clue so players can solve it independently.','第一次玩暗号练习纸可用数字。一名孩子读数，搭档找出对应的字母。办生日寻宝活动时，每个信封可以用不同移位数，请将对应的表与线索放在一起。')}</p>
       <h2>{say('Make a printable treasure hunt','制作可打印寻宝游戏')}</h2>
       <p>{say('For a first number puzzle, choose A1Z26. The code 2 15 15 11 spells BOOK. Place a second clue inside a book. For a Caesar cipher with a shift of three, A becomes D and Z wraps to C. Give the key to one partner and the message to another.','初次尝试可选 A1Z26，数字 2 15 15 11 拼出 BOOK（书）。把下一条线索放进书里。移位三格时 A 变为 D，Z 绕回 C。可以让一位玩家拿对照表，另一位读暗号。')}</p>
       <p>{say('Print page one of the PDF for players. Keep page two for the host. Both PDF pages use English instructions. This activity is for games only.','PDF 第1页给玩家，第2页由主持人保管。PDF 使用英文说明。仅用于游戏。')}</p></div>
+    <ReadingSections reading={reading}/>
     <NextStories items={['diy','finder','seventh-carriage','thirteenth-hour']}/>
   </>;
 }
 export function FamilyWorkshop({kind}){
-  return <main className={'fw-page fw-'+kind}>{kind==='code'?<CodeMaker/>:kind==='finder'?<Finder/>:<Article kind={kind}/>}</main>;
+  const lang=currentLocale();
+  const [edition,changeEdition]=useState(()=>editions[lang]);
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>{
+    if(edition)return;
+    let active=true;
+    prepareFamilyReading(localHref(paths[kind])).then(data=>{
+      if(active)changeEdition(data);
+    }).catch(()=>{if(active)setFailed(true);});
+    return ()=>{active=false;};
+  },[edition,kind,lang]);
+  const reading=edition?.[kind];
+  return <main className={'fw-page fw-'+kind}>
+    {kind==='code'?<CodeMaker reading={reading}/>:kind==='finder'?<Finder reading={reading}/>:<Article kind={kind} reading={reading}/>}
+    {failed&&<a href={localHref(paths[kind])}>{say('Reload the full guide','重新加载完整指南')}</a>}
+  </main>;
 }
-

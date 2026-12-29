@@ -103,6 +103,7 @@ function safeMeasurementUrl(url) {
   if (url.hash && (
     url.origin !== 'https://paperadventure.app' ||
     (publicSectionHashes.get(basePath(url.pathname)) !== url.hash &&
+     !(Object.values(familyRoutes).includes(basePath(url.pathname)) && /^#guide-(top|[0-5])$/.test(url.hash)) &&
      !(basePath(url.pathname)==='/en/escape-room-games/' && ['#compare-adventures','#paid-adventures'].includes(url.hash)) &&
      !(basePath(url.pathname)==='/en/escape-room-games/the-sleeping-lighthouse/' && url.hash==='#lighthouse-materials'))
   )) return false;
