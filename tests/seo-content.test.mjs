@@ -368,3 +368,31 @@ test('family resources are indexable, language matched and connect each paid gam
     }
   }
 });
+
+test('the five reading menus and full localized instructions are present before JavaScript loads', async()=>{
+  for(const locale of ['en','zh']){
+    const copy=JSON.parse(await readFile(new URL('../src/familyReading.'+locale+'.json',import.meta.url),'utf8'));
+    for(const [kind,url] of Object.entries(familyPaths)){
+      const path=url.replace('/en/','/'+locale+'/');
+      const html=await read(path);
+      const main=html.match(/<main\b[\s\S]*?<\/main>/)?.[0]||'';
+      const sections=copy[kind].sections;
+      assert.equal(sections.length,5,path);
+      assert.equal(copy[kind].menu.length,6,path);
+      for(const id of ['top',0,1,2,3,4,5]){
+        assert.ok(main.includes('href="#guide-'+id+'"'),path);
+        assert.equal(main.split('id="guide-'+id+'"').length,2,path);
+      }
+      const visible=main.replaceAll('&#x27;',"'").replaceAll('&amp;','&').replaceAll('&quot;','"');
+      for(const section of sections){
+        assert.ok(visible.includes(section.title),path);
+        assert.ok(section.paragraphs.length>=2,path);
+        for(const p of section.paragraphs)assert.ok(visible.includes(p),path);
+      }
+      if(kind==='code'||kind==='finder')assert.ok(main.indexOf('class="fw-studio')<main.indexOf('id="guide-top"'),path);
+      const paragraphs=Array.from(main.replace(/<nav\b[\s\S]*?<\/nav>|<div class="fw-studio[\s\S]*?<\/section>\s*<\/div>/g,'').matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g),m=>m[1].replace(/<[^>]*>/g,' ')).join(' ');
+      const words=paragraphs.match(locale==='zh'?/[\u4e00-\u9fff]/g:/[a-zA-Z]+(?:[’'-][a-zA-Z]+)*/g)||[];
+      assert.ok(words.length>=(locale==='zh'?800:kind==='code'||kind==='finder'?900:1100),path+' prose count '+words.length);
+    }
+  }
+});

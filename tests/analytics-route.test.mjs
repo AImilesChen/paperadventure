@@ -219,6 +219,20 @@ test('released analytics separates cookieless statistics from consent-based meas
         assert.ok(!JSON.stringify(window.dataLayer).includes('never-send-this'));
       }finally{if(previous===undefined)delete globalThis.Element;else globalThis.Element=previous;}
     });
+    await t.test('only public family contents anchors are accepted and the code editor stays private',async()=>{
+      for(const [pathname,hash,accept] of [
+        ['/en/escape-room-finder/','#guide-0',true],
+        ['/zh/guides/diy-escape-room-for-kids/','#guide-5',true],
+        ['/en/guides/two-player-printable-escape-rooms/','#guide-top',true],
+        ['/en/escape-room-finder/','#guide-private',false],
+        ['/en/escape-room-finder/','#guide-6',false],
+        ['/en/','#guide-1',false],
+        ['/en/tools/secret-code-generator/','#guide-1',false]
+      ]){
+        const f=await browser({pathname,hash,saved:grant});f.analytics.startAnalytics();
+        assert.equal(f.scripts.length>0,accept,pathname+hash);
+      }
+    });
     await t.test('public conversions reach Plausible without enhanced consent and keep only known dimensions',async()=>{
       const f=await browser({pathname:'/en/samples/home/'});f.analytics.startAnalytics();
       f.analytics.trackConversionEvent('sample_download_success',{setting:'home',paper:'A4',email:'private@example.com',order_id:'private-order',text:'private'});

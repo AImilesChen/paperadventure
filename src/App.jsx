@@ -1,3 +1,4 @@
+export {prepareFamilyReading} from './familyWorkshop.jsx';
 import {FamilyWorkshop} from './familyWorkshop.jsx';
 import {paths as familyPaths} from '../shared/family-search.mjs';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
