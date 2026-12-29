@@ -23,6 +23,11 @@ export const englishPages = Object.freeze([
   page('/en/sudoku/leaderboard/', 'Sudoku Leaderboard: Levels Cleared & Best Times', 'Compare Sudoku levels cleared and single-level best times. Learn how rankings work, record a personal best and choose to share your progress.', true),
   page('/en/', 'Printable Adventure Games for Kids', 'Explore printable adventure games for kids aged 6–12, with player PDFs and adult guides for home, birthdays and classrooms. Try a complete free game.'),
   page('/en/themes/', 'Home and Classroom Printable Adventure Worlds', 'Compare six Home adventures with six Classroom adventures. Celebration is the shared free world; the five other story worlds in each collection are different.'),
+  page('/en/guides/diy-escape-room-for-kids/', "How to Make an Escape Room for Kids at Home", "Build a DIY escape room for kids with three paper clues, a secret message and a final code. Get the answers, hints and a no-lock setup for your table."),
+  page('/en/guides/escape-room-birthday-party-at-home/', "Escape Room Birthday Party at Home for 6\u201312 Kids", "Plan an indoor escape room birthday party for 6, 8, 10 or 12 kids. Split teams, print clue packs and host a shared finale with no rented venue."),
+  page('/en/guides/two-player-printable-escape-rooms/', "Printable Escape Rooms for Two Players at Home", "Compare printable two-player escape rooms for kids and families, from a free lighthouse mystery to a no-cut game. Check adult roles, supplies and age limits."),
+  page('/en/escape-room-finder/', "Printable Escape Room Finder for Kids and Families", "Find a printable game by age, group size, setting, budget and prep. Compare free games and paid household mysteries for your family or birthday party."),
+  page('/en/tools/secret-code-generator/', "Free Secret Code Generator for Kids | Printable PDF", "Make a printable secret message with a Caesar cipher or A1Z26 number code. Download a puzzle sheet and a separate answer key in A4 or US Letter."),
   page('/en/for-home/', 'Printable Adventure Games for Kids at Home', 'Choose a printable adventure for 2–12 kids aged 6–12. Start with a free birthday mystery, compare print counts and pick a story for your family.'),
   ...themes.flatMap(theme => [
     page(`/en/themes/${theme.id}/`, `${theme.title} Story World`, `Explore the ${theme.title} printable story world.`, false),

@@ -13,7 +13,7 @@ import packagedSite from '../worker/index.js';
 
 test('all public Chinese pages have reviewed metadata independent of English wording',()=>{
  const en=publicPages.filter(p=>p.locale==='en'&&p.indexable),zh=publicPages.filter(p=>p.locale==='zh'&&p.indexable);
- assert.equal(en.length,54);assert.equal(zh.length,54);
+ assert.equal(en.length,59);assert.equal(zh.length,59);
  for(const p of en){const original=englishPages.find(e=>e.path===p.path);assert.equal(p.title,original.title);assert.equal(p.description,original.description);}
  for(const p of zh){assert.equal(p.seoTranslationComplete,true,p.path);assert.match(p.title,/[\u4e00-\u9fff]/);assert.match(p.description,/[\u4e00-\u9fff]/);}
  const original=englishPages.find(p=>p.path==='/en/themes/forest/home/');

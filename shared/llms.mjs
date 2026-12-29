@@ -33,6 +33,11 @@ ${link('Free home game','/en/samples/home/','The Missing Birthday Chest; complet
 ${link('Free classroom game','/en/samples/classroom/','The Adventure Club’s First Badge; complete free classroom trial.')}
 ${link('Printable escape adventures','/en/escape-room-games/','Compare complete printable escape stories, preparation requirements and editions.')}
 ${link('AI custom adventures','/en/create/','Configure a custom printable story; an adult account is used for saved work and purchases.')}
+${link('Printable escape room finder','/en/escape-room-finder/','Filter by age, group size, setting, budget and supplies.')}
+${link('Secret code generator for kids','/en/tools/secret-code-generator/','Create a paper clue and an answer key locally in English.')}
+${link('DIY escape room for kids','/en/guides/diy-escape-room-for-kids/','A playable three-envelope mystery with hints and answers.')}
+${link('Escape room birthday party','/en/guides/escape-room-birthday-party-at-home/','Group plans and print counts for 6 to 12 children.')}
+${link('Two-player escape rooms','/en/guides/two-player-printable-escape-rooms/','Adult roles, no-cut options and shared clues.')}
 ${link('Preparation guides','/en/guides/','Practical hosting and preparation guidance. Printable packs offer A4 and US Letter formats.')}
 
 ## Online escape puzzles

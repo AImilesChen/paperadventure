@@ -39,7 +39,7 @@ test('Chinese sign-in links localize the return page and Sudoku help preserves i
  assert.equal(sudokuHelpCopy('A1 has only one candidate: 7. The other digits already occur in its row, column or box.','zh'),'A1 只剩一个候选数：7。其他数字都已在它所在的行、列或宫中出现。');
 });
 test('every existing route has a Chinese peer with matching index/privacy rules',async()=>{
- const en=publicPages.filter(p=>p.locale==='en'),zh=publicPages.filter(p=>p.locale==='zh');assert.equal(en.length,89);assert.equal(zh.length,en.length);
+ const en=publicPages.filter(p=>p.locale==='en'),zh=publicPages.filter(p=>p.locale==='zh');assert.equal(en.length,94);assert.equal(zh.length,en.length);
  for(const page of en){const translated=zh.find(p=>basePath(p.path)===page.path);assert.equal(translated.indexable,page.indexable,page.path);assert.match(translated.title,/[\u4e00-\u9fff]/,page.path);const html=await readFile('dist/client'+translated.path+'index.html','utf8');assert.match(html,/<html lang="zh-Hans"/);if(page.indexable){assert.match(html,/hreflang="en"/);assert.match(html,/hreflang="zh-Hans"/);}else assert.match(html,/name="robots" content="noindex"/);}
  for(const p of ['/zh/account/','/zh/account/billing/','/zh/orders/private/','/zh/checkout/','/zh/create/','/zh/sudoku/play/'])assert.equal(isAnalyticsPage(p),false,p);
  assert.equal(isAnalyticsPage('/zh/sudoku/techniques/'),true);

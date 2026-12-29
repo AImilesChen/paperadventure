@@ -1,3 +1,4 @@
+import {paths as familyRoutes} from '../shared/family-search.mjs';
 import { pageFor } from '../shared/page-manifest.mjs';
 import {basePath} from '../shared/locale.mjs';
 import { analyticsConfig } from './analytics-config.js';
@@ -34,6 +35,23 @@ let basicStarted = false;
 let enhancedStarted = false;
 let lastPath = '';
 let lastProductPath = '';
+// Only the immediately preceding public resource is eligible. No stored identity or URL payload.
+const resourcePages=new Map([
+  [familyRoutes.diy,'diy'],[familyRoutes.party,'party'],[familyRoutes.duo,'duo'],
+  [familyRoutes.finder,'finder'],[familyRoutes.code,'code'],
+  ['/en/samples/home/','sample'],['/en/samples/classroom/','teacher'],
+  ['/en/escape-room-games/the-sleeping-lighthouse/','lighthouse'],
+  ['/en/guides/printable-birthday-party-adventures/','birthday_guide']
+]);
+let directResource;
+function referringResource(){
+  if(lastProductPath)return resourcePages.get(basePath(lastProductPath));
+  if(!document.referrer)return;
+  try{
+    const ref=new URL(document.referrer);
+    if(ref.origin===window.location.origin&&safeMeasurementUrl(ref))return resourcePages.get(basePath(ref.pathname));
+  }catch{/* No usable referral. */}
+}
 const paidHome = ['dinosaur','forest','space','christmas','halloween'];
 const paidClass = ['ocean','library','weather','workshop','museum'];
 const mysteries = {
@@ -106,12 +124,13 @@ function internalVisit() {
 }
 
 export function analyticsLocationAllowed() {
-  if(typeof window==='undefined'||window.location.origin!=='https://paperadventure.app'||!isAnalyticsPage(window.location.pathname)||internalVisit())return false;
+  if(typeof window==='undefined'||window.location.origin!=='https://paperadventure.app'||internalVisit()||!isAnalyticsPage(window.location.pathname))return false;
   if(!safeMeasurementUrl(new URL(window.location.pathname+(window.location.search||'')+(window.location.hash||''),window.location.origin)))return false;
   // A private same-site page can leave its order/account URL in document.referrer.
   // Skip that document rather than passing a private referrer to a vendor.
   if(document.referrer){
-    try {const previous=new URL(document.referrer);if(!safeMeasurementUrl(previous)||(previous.origin===window.location.origin&&previous.pathname!=='/'&&!isAnalyticsPage(previous.pathname)))return false;}
+    try {const previous=new URL(document.referrer);if(!safeMeasurementUrl(previous)||(previous.origin===window.location.origin&&previous.pathname!=='/'&&!isAnalyticsPage(previous.pathname)&&
+        !(basePath(previous.pathname)===familyRoutes.code&&!previous.search&&!previous.hash)))return false;}
     catch {return false;}
   }
   return true;
@@ -194,7 +213,9 @@ export function trackPageView() {
   const path = window.location.pathname;
   const item = publicProduct(path);
   if (lastProductPath !== path) {
+    directResource=item ? referringResource() : undefined;
     lastProductPath = path;
+    if (directResource) trackConversionEvent('resource_game_open',{...item,source:directResource});
     if (item) trackConversionEvent('paid_game_view',item);
   }
   if (!enhancedStarted || analyticsChoice()!=='granted' || !enabledAnalyticsProviders.ga4 || !analyticsLocationAllowed()) return;
@@ -244,6 +265,8 @@ export function wireAnalyticsEvents() {
       const current = basePath(window.location.pathname);
       const setting = url.searchParams.get('setting');
       const destinationPath=basePath(url.pathname);
+      if(destinationPath===familyRoutes.code)trackConversionEvent('code_tool_click');
+      if(destinationPath===familyRoutes.finder)trackConversionEvent('finder_click');
       if (/^\/en\/samples\/(home|classroom)\/$/.test(destinationPath)) {
         const sample = {setting: destinationPath.split('/')[3]};
         trackConversionEvent('sample_click',sample);
@@ -254,6 +277,9 @@ export function wireAnalyticsEvents() {
         const item = product(url.searchParams.get('theme'), setting);
         if (item) {
           trackConversionEvent('product_checkout_click',item);
+          const source=resourcePages.get(current) ||
+            (lastProductPath===window.location.pathname&&publicProduct(current)?.theme===item.theme ? directResource : null);
+          if(source)trackConversionEvent('resource_checkout_click',{...item,source});
           commerce('begin_checkout',item);
         }
       }

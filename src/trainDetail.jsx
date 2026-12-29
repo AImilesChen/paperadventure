@@ -1,3 +1,4 @@
+import {NextStories} from './familyWorkshop.jsx';
 import { t as translateUi, localHref } from "./i18n/index.mjs";import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ArrowClockwise, Printer, Scissors, UsersThree, MagnifyingGlass, X } from '@phosphor-icons/react';
 import { escapeProduct } from '../shared/escape-products.mjs';
@@ -81,5 +82,7 @@ export function EscapeTrainDetail({ Link, catalog, catalogStatus = 'ready', retr
 
     <section className="td-bottom-purchase" aria-labelledby="td-bottom-title"><div><span className="eyebrow">{translateUi("THE CASE IS WAITING")}</span><h2 id="td-bottom-title">{translateUi("Bring the seventh carriage home.")}</h2><p>{translateUi("Inspect the evidence, prepare the packets and gather your investigators.")}</p></div><div><PurchaseActions Link={Link} state={state} retry={retryCatalog} /><Link className="td-owned" to={localHref("/en/my-adventures/")}>{translateUi("Already purchased? Open My adventures ")}<ArrowUpRight size={17} /></Link></div></section>
     <aside className="td-free-try"><div><h2>{translateUi("New to paper adventures?")}</h2><p>{translateUi("The Sleeping Lighthouse is a complete free game with a printable kit and adult guide.")}</p></div><Link className="text-link" to={localHref("/en/escape-room-games/the-sleeping-lighthouse/")}>{translateUi("Try the free lighthouse game ")}<ArrowRight size={18} /></Link></aside>
-  </div><EvidenceDialog item={preview} onClose={() => setPreview(null)} /></main>;
+  </div><EvidenceDialog item={preview} onClose={() => setPreview(null)} />
+  <NextStories items={['duo','last-letter','midnight-masquerade']} />
+  </main>;
 }

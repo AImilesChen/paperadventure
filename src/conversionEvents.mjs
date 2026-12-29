@@ -1,6 +1,7 @@
 // Public funnel actions only. Values come from catalog/UI enums, never user text.
 export const conversionGoalNames = Object.freeze([
   'sudoku_board_switch', 'sudoku_board_play', 'sudoku_board_signin', 'sudoku_learning_click',
+  'code_tool_click','finder_click','finder_filter','resource_game_open','resource_checkout_click',
   'home_sample_click', 'sample_click', 'paid_game_view', 'sample_download_success',
   'sample_browse_themes', 'product_checkout_click',
   'puzzle_select', 'puzzle_attempt', 'puzzle_solved', 'puzzle_hint_open', 'puzzle_pdf_download', 'puzzle_game_click',
@@ -9,6 +10,13 @@ export const conversionGoalNames = Object.freeze([
 
 export function conversionProperties(name, properties = {}) {
   if (!conversionGoalNames.includes(name)) return null;
+  if(name==='code_tool_click'||name==='finder_click')return {};
+  if(name==='finder_filter')return ['age','players','place','budget','prep'].includes(properties.filter)?{filter:properties.filter}:null;
+  if(name==='resource_game_open'||name==='resource_checkout_click'){
+    if(!['diy','party','duo','finder','code','sample','teacher','lighthouse','birthday_guide'].includes(properties.source))return null;
+    const item=conversionProperties('paid_game_view',properties);
+    return item?{...item,source:properties.source}:null;
+  }
   if(name.startsWith('sudoku_')){
     if(name==='sudoku_learning_click')return ['techniques','rules','levels'].includes(properties.destination)?{destination:properties.destination}:null;
     return ['all','speed'].includes(properties.mode)?{mode:properties.mode}:null;
