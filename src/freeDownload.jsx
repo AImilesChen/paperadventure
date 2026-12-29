@@ -1,3 +1,4 @@
+import {Reading} from './reading/Reading.jsx';
 import {NextStories} from './familyWorkshop.jsx';
 import { t as translateUi, localHref, currentLocale } from "./i18n/index.mjs";import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, DownloadSimple, WarningCircle } from '@phosphor-icons/react';
@@ -108,5 +109,5 @@ export default function FreeDownload({ Link, classroom = false }) {
     </section>
     {classroom ? <ClassroomFreeSample Link={Link} story={story} /> : <HomeFreeSample Link={Link} story={story} />}
     <section className="sample-next-game"><div><span className="eyebrow">{translateUi("KEEP EXPLORING")}</span><h2>{translateUi("Find your next story.")}</h2><p>{translateUi("Explore more ready-made adventures for your ")}{classroom ? translateUi('classroom') : translateUi('family')}.</p></div><Link className="button-quiet" to={localHref(`/en/for-${setting}/`)}>{translateUi("Browse ")}{translateUi(label)}{translateUi(" game themes ")}<ArrowRight size={18} /></Link></section>
-  </div>{classroom?<NextStories items={['classroomHub','code']} />:<NextStories items={['hub','finder','party','midnight-masquerade','last-letter']} />}</main>;
+  </div>{classroom?<NextStories items={['classroomHub','code']} />:<NextStories items={['hub','finder','party','midnight-masquerade','last-letter']} />}<Reading /></main>;
 }

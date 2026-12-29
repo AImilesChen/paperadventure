@@ -76,8 +76,8 @@ test('Chinese explanations retain numeric deductions and reviewed terminology',a
  assert.match(translate('Use the four printed job cards. Jobs rotate after checkpoints 1–4 so the same child does not always read or write.','zh'),/岗位/);
  const html=await readFile('dist/client/zh/guides/organize-a-classroom-adventure/index.html','utf8');
  assert.match(html,/12页/);assert.match(html,/18页/);assert.match(html,/72张/);assert.match(html,/classroom-plan\.jpg/);
- assert.equal(editorialFor('/en/sudoku/techniques/single-candidate/','en').modified,'2026-11-13');
- assert.equal(editorialFor('/en/sudoku/techniques/single-candidate/','zh').modified,'2026-11-22');
+ assert.equal(editorialFor('/en/sudoku/techniques/single-candidate/','en').modified,'2026-12-29');
+ assert.equal(editorialFor('/en/sudoku/techniques/single-candidate/','zh').modified,'2026-12-29');
 });
 
 test('public guide describes supported languages and keeps deferred AI scope accurate',()=>{

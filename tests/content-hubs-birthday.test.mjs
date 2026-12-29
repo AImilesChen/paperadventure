@@ -9,7 +9,7 @@ test('birthday guide counts one adult guide and one finale, and supports practic
  const body=await html(guides[2].path);
  for(const text of ['11 sheets','21 sheets','22 sheets','32 sheets','For eight guests','two teams of four','Teams can advance separately.','One team finishes before the other','A child needs help reading','The party needs a break'])assert.ok(body.includes(text),text);
  for(const id of ['party-decisions','party-finish']){assert.ok(body.includes('id="'+id+'"'));assert.ok(body.includes('href="#'+id+'"'));}
- assert.ok(body.includes('"datePublished":"2026-10-28"'));assert.ok(body.includes('"dateModified":"2026-11-13"'));assert.match(body,/<time\s+datetime="2026-11-13"/i);
+ assert.ok(body.includes('"datePublished":"2026-10-28"'));assert.ok(body.includes('"dateModified":"2026-12-29"'));assert.match(body,/<time\s+datetime="2026-12-29"/i);
  assert.ok(body.includes('href="/en/samples/home/"'));assert.ok(body.includes('href="/en/guides/run-a-printable-adventure/#jobs"'));
  assert.match(body,/<details class="gp-theme-options">/);assert.ok(!body.includes('tested with eight guests'));
 });

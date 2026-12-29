@@ -1,3 +1,4 @@
+import {Reading} from './reading/Reading.jsx';
 import {NextStories} from './familyWorkshop.jsx';
 import { t as translateUi, localHref } from "./i18n/index.mjs";import { ArrowRight, DownloadSimple, Printer, UsersThree, Lightbulb } from '@phosphor-icons/react';
 import { escapeProducts } from '../shared/escape-products.mjs';
@@ -114,5 +115,5 @@ export function EscapeGamesHub({ Link }) {
     <aside className="eg-small-puzzles"><div><h2>{translateUi("Just looking for one small puzzle?")}</h2><p>{translateUi("Try six independent codes, logic tasks and routes in our free puzzle workshop.")}</p></div><Link className="text-link" to={localHref("/en/escape-room-puzzles/")}>{translateUi("Open the free puzzle cards ")}<ArrowRight size={18} /></Link></aside>
   </div>
   <NextStories items={['duo','diy','party','code']} />
-  </main>;
+  <Reading /></main>;
 }

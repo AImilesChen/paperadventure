@@ -1,3 +1,4 @@
+import {Reading} from './reading/Reading.jsx';
 import {NextStories} from './familyWorkshop.jsx';
 import {homeCopy as translateUi} from './homeZhCopy.mjs';
 import { localHref, currentLocale } from "./i18n/index.mjs";import { ArrowRight, ArrowUpRight, DownloadSimple } from '@phosphor-icons/react';
@@ -51,5 +52,5 @@ export function BirthdayOccasion({ Link, catalog, runtime }) {
     <section className="birthday-shell birthday-finish"><span className="eyebrow">{translateUi("START WITH THE WHOLE STORY")}</span><h2>{translateUi("A birthday adventure, ready to print")}<span className="dot">.</span></h2><p>{translateUi("Meet Fenn, inspect the files and prepare your free game before the gathering.")}</p><div className="birthday-actions"><Link className="button" to={localHref("/en/samples/home/")}>{translateUi("Try the free birthday game ")}<DownloadSimple size={19} /></Link><Link className="text-link" to={localHref("/en/for-home/")}>{translateUi("Explore more Home adventures ")}<ArrowRight size={18} /></Link></div></section>
   
   <NextStories items={['party','code','finder']} />
-  </main>;
+  <Reading /></main>;
 }

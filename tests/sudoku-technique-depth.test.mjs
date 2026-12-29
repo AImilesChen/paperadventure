@@ -29,7 +29,7 @@ test('three revised article routes include their argument, current dates, exact 
   for(const id of ['complete-proof','technique-sources','worked-example','evidence','counterexample','try-it'])assert.ok(html.includes('id="'+id+'"'),l.id+' '+id);
   for(const id of ['complete-proof','technique-sources'])assert.ok(html.includes('href="#'+id+'"'));
   assert.ok(html.includes('https://hodoku.sourceforge.net/en/'+sources[l.id]));
-  assert.ok(html.includes('"datePublished":"2026-11-10"'));assert.ok(html.includes('"dateModified":"2026-11-13"'));assert.match(html,/<time\s+datetime="2026-11-13"/i);
+  assert.ok(html.includes('"datePublished":"2026-11-10"'));assert.ok(html.includes('"dateModified":"2026-12-29"'));assert.match(html,/<time\s+datetime="2026-12-29"/i);
   assert.ok(html.includes('class="tp-answer"'));assert.ok(html.includes(l.id==='single'?'Check the column':'What changes after the justified removals?'));
   const practice=html.slice(html.indexOf('id="try-it"'),html.indexOf('id="questions"'));assert.ok(!practice.includes('Deduction confirmed'));assert.ok(!practice.includes('tp-answer'));
   for(const [,href]of html.matchAll(/href="(#[^"]+)"/g))assert.ok(html.includes('id="'+href.slice(1)+'"'),href);

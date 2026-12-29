@@ -1,3 +1,4 @@
+import {Reading} from './reading/Reading.jsx';
 import { t as translateUi, localHref } from "./i18n/index.mjs";import { useEffect, useState } from 'react';
 import { ArrowRight, Target, MagnifyingGlass, Intersect, SquaresFour, CheckCircle, CloudCheck, Question, BookOpen, Trophy, FlagCheckered } from '@phosphor-icons/react';
 import { SudokuSectionHeader } from './sudokuNavigation.jsx';
@@ -63,5 +64,5 @@ export function SudokuLevelsContent({ route = '/en/sudoku/levels/', data = null,
   <section className="sd-levels-article sd-levels-faq" aria-labelledby="sd-levels-faq-title"><div className="sd-levels-section-heading"><span className="sd-levels-content-icon sd-tone-purple"><Question size={25} aria-hidden="true" /></span><h2 id="sd-levels-faq-title">{translateUi("Questions about Sudoku levels")}</h2></div>{faqs.map(([q, a]) => <details key={q}><summary>{translateUi(q)}</summary><p>{translateUi(a)}</p></details>)}</section>
   <section className="sd-levels-more" aria-labelledby="sd-levels-more-title"><div><FlagCheckered size={26} aria-hidden="true" /><h2 id="sd-levels-more-title">{translateUi("Keep your next deduction in reach")}</h2></div><div className="sd-levels-more-links">{[[BookOpen, 'Learn a technique', '/en/sudoku/techniques/', 'Practise the logic behind the later stages.'], [SquaresFour, 'Explore more puzzles', '/en/escape-room-puzzles/', 'Try a different kind of logic challenge.'], [Trophy, 'View the leaderboard', '/en/sudoku/leaderboard/', 'Compare total cleared levels.']].map(([Icon, title, href, text]) => <a key={href} href={localHref(href)}><Icon size={22} aria-hidden="true" /><span><strong>{translateUi(title)}</strong><small>{translateUi(text)}</small></span><ArrowRight size={16} aria-hidden="true" /></a>)}</div></section>
   {data?.local && <p className="sd-local">{translateUi("Local development \xB7 test progress is separate from production.")}</p>}
- </div></main>;
+ </div><Reading /></main>;
 }
