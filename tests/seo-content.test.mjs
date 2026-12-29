@@ -151,7 +151,7 @@ test('Christmas occasion explains the real paid workshop with preparation and a 
 test('birthday landing separates choosing a game from hosting and exposes truthful materials and offers', async () => {
   const route = '/en/occasions/birthday/', html = await read(route);
   assert.match(html, /<h1>Printable birthday adventure games for kids/);
-  assert.match(html, /Birthday Adventure Games for Kids \| Paper Adventure Workshop/);
+  assert.match(html, /Printable Birthday Party Games for Kids \| Paper Adventure Workshop/);
   assert.ok((await readFile(new URL('../dist/client/sitemap.xml', import.meta.url), 'utf8')).includes('https://paperadventure.app' + route));
   assert.equal((html.match(/<details>/g) || []).length, 6);
   for (const id of ['birthday-games', 'birthday-preparation']) assert.ok(html.includes(`id="${id}"`));
@@ -288,5 +288,25 @@ test('guide hub connects its collection schema to actual articles and exposes us
     if (url.origin !== 'https://paperadventure.app' || !url.hash) continue;
     const target = url.pathname === '/en/guides/' ? html : await read(url.pathname);
     assert.ok(target.includes(`id="${url.hash.slice(1)}"`), href);
+  }
+});
+
+test('family search pages expose localized preparation, comparison and next steps before hydration', async () => {
+  for (const lang of ['en','zh']) {
+    const games = '/' + lang + '/escape-room-games/';
+    for (const [slug, destination, en, zh] of [
+      ['for-home/', games+'the-last-letter-before-the-storm/', '10 player sheets', '10张玩家材料'],
+      ['occasions/birthday/', games+'the-midnight-masquerade/', 'Hosting older detectives?', '想给大孩子安排推理游戏？'],
+      ['escape-room-games/', games+'the-sleeping-lighthouse/', 'Compare age, group size, price and setup', '对比年龄、人数、价格与准备要求'],
+      ['escape-room-games/the-sleeping-lighthouse/', games+'the-clockmakers-thirteenth-hour/', 'Get free PDFs and guide', '领取免费 PDF 和指南'],
+      ['escape-room-puzzles/', games+'the-sleeping-lighthouse/', 'Print six puzzles and the adult guide', '打印六道谜题和成人指南'],
+    ]) {
+      const path = '/' + lang + '/' + slug;
+      const html = await read(path);
+      const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
+      assert.ok(main?.includes(lang === 'en' ? en : zh), path);
+      assert.ok(main.includes('href="' + destination + '"'), path);
+      assert.ok(html.includes('rel="canonical" href="https://paperadventure.app' + path + '"'), path);
+    }
   }
 });

@@ -20,7 +20,10 @@ export const enabledAnalyticsProviders = Object.freeze({
 });
 const consentKey = 'paw-analytics-choice-v3';
 const basicChoiceKey = 'paw-basic-analytics-choice-v1';
+const campaignRefs = new Set(['producthunt', 'phindex.si']);
 const publicSectionHashes = new Map([
+  ['/en/for-home/', '#home-games'],
+  ['/en/escape-room-games/the-sleeping-lighthouse/', '#lighthouse-downloads'],
   ['/en/occasions/birthday/', '#birthday-games'],
   ['/en/occasions/christmas/', '#christmas-materials'],
   ['/en/occasions/halloween/', '#prepare'],
@@ -30,6 +33,38 @@ let sessionBasicChoice = null;
 let basicStarted = false;
 let enhancedStarted = false;
 let lastPath = '';
+let lastProductPath = '';
+const paidHome = ['dinosaur','forest','space','christmas','halloween'];
+const paidClass = ['ocean','library','weather','workshop','museum'];
+const mysteries = {
+  'the-missing-seventh-carriage':'seventh-carriage',
+  'the-midnight-masquerade':'midnight-masquerade',
+  'the-clockmakers-thirteenth-hour':'thirteenth-hour',
+  'the-last-letter-before-the-storm':'last-letter',
+  'the-secret-of-fold-city':'fold-city',
+};
+function product(theme, setting) {
+  if (!(setting === 'home' ? [...paidHome,...Object.values(mysteries)] :
+        setting === 'classroom' ? paidClass : []).includes(theme)) return null;
+  return {theme, setting};
+}
+function publicProduct(path) {
+  const parts = basePath(path).split('/');
+  if (parts[2] === 'themes' && parts.length === 6) return product(parts[3], parts[4]);
+  if (parts[2] === 'escape-room-games' && parts.length === 5) return product(mysteries[parts[3]], 'home');
+  return null;
+}
+// Never send order data, user-entered text or an assumed sale amount.
+function commerce(name, item) {
+  if (!item || !enhancedStarted || analyticsChoice() !== 'granted' ||
+      !enabledAnalyticsProviders.ga4 || !analyticsLocationAllowed()) return;
+  try {
+    window.gtag?.('event', name, {
+      items: [{item_id:item.theme+'_'+item.setting, item_name:item.theme, item_category:item.setting, quantity:1}],
+      page_location:window.location.origin+window.location.pathname
+    });
+  } catch { /* Navigation must work even if a tracker throws. */ }
+}
 
 export function analyticsAvailable() {
   return Object.values(enabledAnalyticsProviders).some(Boolean);
@@ -49,16 +84,29 @@ function safeMeasurementUrl(url) {
   }
   if (url.hash && (
     url.origin !== 'https://paperadventure.app' ||
-    publicSectionHashes.get(basePath(url.pathname)) !== url.hash
+    (publicSectionHashes.get(basePath(url.pathname)) !== url.hash &&
+     !(basePath(url.pathname)==='/en/escape-room-games/' && ['#compare-adventures','#paid-adventures'].includes(url.hash)) &&
+     !(basePath(url.pathname)==='/en/escape-room-games/the-sleeping-lighthouse/' && url.hash==='#lighthouse-materials'))
   )) return false;
   return [...url.searchParams].every(([key,value])=>key==='setting'
     ? /^(home|classroom)$/.test(value)
-    : key==='ref' ? value==='producthunt'
+    : key==='ref' ? url.searchParams.getAll('ref').length===1 && campaignRefs.has(value)
     : /^utm_(source|medium|campaign|term|content|id)$/.test(key)&&/^[a-z0-9_-]{1,80}$/i.test(value));
 }
 
+// Tab-scoped opt-out for manual QA. The control URLs themselves never load vendors.
+function internalVisit() {
+  const query = new URLSearchParams(window.location.search);
+  const flag = query.get('paw_test');
+  try {
+    if (flag === '1') window.sessionStorage.setItem('paw-internal-test', '1');
+    if (flag === '0') window.sessionStorage.removeItem('paw-internal-test');
+    return flag !== null || window.sessionStorage.getItem('paw-internal-test') === '1';
+  } catch { return flag !== null; }
+}
+
 export function analyticsLocationAllowed() {
-  if(typeof window==='undefined'||window.location.origin!=='https://paperadventure.app'||!isAnalyticsPage(window.location.pathname))return false;
+  if(typeof window==='undefined'||window.location.origin!=='https://paperadventure.app'||!isAnalyticsPage(window.location.pathname)||internalVisit())return false;
   if(!safeMeasurementUrl(new URL(window.location.pathname+(window.location.search||'')+(window.location.hash||''),window.location.origin)))return false;
   // A private same-site page can leave its order/account URL in document.referrer.
   // Skip that document rather than passing a private referrer to a vendor.
@@ -122,7 +170,7 @@ export function startAnalytics() {
       loadScript(analyticsConfig.plausibleScript, { 'data-domain': plausibleDomain });
     }
   }
-  if(enhancedStarted||analyticsChoice()!=='granted')return;
+  if(enhancedStarted||analyticsChoice()!=='granted'){trackPageView();return;}
   enhancedStarted=true;
   if(enabledAnalyticsProviders.ga4){
     window.dataLayer = window.dataLayer || [];
@@ -142,16 +190,30 @@ export function startAnalytics() {
 }
 
 export function trackPageView() {
+  if (!analyticsLocationAllowed()) return;
+  const path = window.location.pathname;
+  const item = publicProduct(path);
+  if (lastProductPath !== path) {
+    lastProductPath = path;
+    if (item) trackConversionEvent('paid_game_view',item);
+  }
   if (!enhancedStarted || analyticsChoice()!=='granted' || !enabledAnalyticsProviders.ga4 || !analyticsLocationAllowed()) return;
   const page = window.location.pathname;
   if (page === lastPath) return;
   const previous = lastPath ? `${window.location.origin}${lastPath}` : document.referrer;
   lastPath = page;
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('ref');
+  const source = params.get('utm_source') || (campaignRefs.has(ref) ? ref : null);
   window.gtag('event', 'page_view', {
+    ...(source ? {campaign_source:source} : {}),
+    ...(params.get('utm_medium') || ref ? {campaign_medium:params.get('utm_medium') || 'referral'} : {}),
+    ...(params.get('utm_campaign') ? {campaign_name:params.get('utm_campaign')} : {}),
     page_title: pageFor(page)?.title || document.title,
     page_location: `${window.location.origin}${page}`,
     page_referrer: previous,
   });
+  commerce('view_item',item);
 }
 
 export function trackEvent(name, properties = {}) {
@@ -182,12 +244,18 @@ export function wireAnalyticsEvents() {
       const current = basePath(window.location.pathname);
       const setting = url.searchParams.get('setting');
       const destinationPath=basePath(url.pathname);
-      if (anchor.closest('.home-funnel') && /^\/en\/samples\/(home|classroom)\/$/.test(destinationPath)) {
-        trackConversionEvent('home_sample_click', { setting: destinationPath.split('/')[3] });
+      if (/^\/en\/samples\/(home|classroom)\/$/.test(destinationPath)) {
+        const sample = {setting: destinationPath.split('/')[3]};
+        trackConversionEvent('sample_click',sample);
+        if (anchor.closest('.home-funnel')) trackConversionEvent('home_sample_click',sample);
       } else if (anchor.closest('.sample-download-page') && ['/en/for-home/','/en/for-classroom/'].includes(destinationPath)) {
         trackConversionEvent('sample_browse_themes', { setting: destinationPath === '/en/for-home/' ? 'home' : 'classroom' });
-      } else if (anchor.closest('.theme-detail-page') && destinationPath === '/en/checkout/' && url.searchParams.get('kind') === 'ready') {
-        trackConversionEvent('product_checkout_click', { setting, theme: url.searchParams.get('theme') });
+      } else if (destinationPath === '/en/checkout/' && url.searchParams.get('kind') === 'ready') {
+        const item = product(url.searchParams.get('theme'), setting);
+        if (item) {
+          trackConversionEvent('product_checkout_click',item);
+          commerce('begin_checkout',item);
+        }
       }
       if (anchor.closest('.hero') && destinationPath === '/en/create/') trackEvent('hero_cta_click', { location: 'hero' });
       else if (anchor.closest('.theme-card, .product-theme-card') && destinationPath.startsWith('/en/themes/')) trackEvent('theme_open', { theme: destinationPath.split('/')[3] || 'unknown' });

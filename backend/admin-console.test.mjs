@@ -172,3 +172,23 @@ test('admin analytics is private, read-only and reports missing configuration ho
  assert.equal((await f.call('/analytics','POST')).status,404);
  f.db.close();
 });
+
+test('completed-day conversions count customer purchases once, even after multiple deliveries', async()=>{
+ const f=await fixture();
+ f.db.exec("UPDATE orders SET paid_at=datetime('now','-10 days'); UPDATE orders SET paid_at=CURRENT_TIMESTAMP WHERE id='live-failed'");
+ const serve=f.db.prepare("INSERT INTO order_evidence(order_id,event,reference,details_json) VALUES(?,?,?,?)");
+ for(const id of ['live-paid','live-failed','test-paid','unknown-paid']){
+   serve.run(id,'candidate_preview_served','preview','{}');
+   for(const role of ['player','guide'])serve.run(id,'file_served',role,JSON.stringify({role}));
+ }
+ const data=async days=>(await (await f.call('/summary?days='+days)).json()).conversions;
+ assert.equal((await data(7)).purchase,0);
+ const totals=await data(28);
+ assert.equal(totals.purchase,1);assert.equal(totals.gross_usd_cents,1499);
+ assert.equal(totals.orders_with_files,1);assert.equal(totals.refunded_orders,0);
+ assert.equal(JSON.stringify(totals).includes('live-paid'),false);
+ f.db.exec("DELETE FROM order_evidence WHERE event='file_served'");
+ assert.equal((await data(28)).orders_with_files,0);
+ f.db.exec("UPDATE account_profiles SET is_operator=1");
+ assert.equal((await data(28)).purchase,0);
+});

@@ -139,6 +139,55 @@ test('released analytics separates cookieless statistics from consent-based meas
       const event=Array.from(window.dataLayer.at(-1));assert.deepEqual(event.slice(0,2),['event','theme_open']);assert.deepEqual(event[2],{theme:'dinosaur',page_path:'/en/'});
       const view=window.dataLayer.find(args=>args[1]==='page_view');assert.equal(view[2].page_location,'https://paperadventure.app/en/');
     });
+    await t.test('reviewed referral IDs and section links work without collecting arbitrary identifiers',async()=>{
+      for(const [pathname,hash] of [['/en/for-home/','#home-games'],['/zh/escape-room-games/','#compare-adventures'],['/en/escape-room-games/the-sleeping-lighthouse/','#lighthouse-downloads']]){
+        const f=await browser({pathname,hash,search:'?ref=phindex.si',saved:grant});
+        f.analytics.startAnalytics();
+        const page=window.dataLayer.find(c=>c[1]==='page_view')[2];
+        assert.equal(page.campaign_source,'phindex.si');
+        assert.equal(page.campaign_medium,'referral');
+        assert.equal(page.page_location,'https://paperadventure.app'+pathname);
+      }
+      for(const search of ['?ref=phindex.si&ref=producthunt','?ref=phindex.si&email=private','?ref=phindex.si.evil']){
+        const f=await browser({search,saved:grant}); f.analytics.startAnalytics();assert.equal(f.scripts.length,0);
+      }
+    });
+    await t.test('QA opt-out survives same-tab navigation and never grants consent',async()=>{
+      const f=await browser({search:'?paw_test=1',saved:grant});
+      const session=new Map();
+      window.sessionStorage={getItem:k=>session.get(k),setItem:(k,v)=>session.set(k,v),removeItem:k=>session.delete(k)};
+      f.analytics.startAnalytics();window.location.search='';f.analytics.startAnalytics();assert.equal(f.scripts.length,0);
+      window.location.search='?paw_test=0';f.analytics.startAnalytics();assert.equal(f.scripts.length,0);
+      window.location.search='';f.analytics.startAnalytics();assert.equal(f.scripts.length,4);
+    });
+    await t.test('paid landing views and checkout intents use only known items, with no private IDs or fake sales',async()=>{
+      const f=await browser({pathname:'/zh/themes/dinosaur/home/',saved:grant});
+      let listener;
+      window.addEventListener=()=>{};
+      document.addEventListener=(name,fn)=>{if(name==='click')listener=fn;};
+      f.analytics.wireAnalyticsEvents();f.analytics.startAnalytics();f.analytics.trackPageView();
+      const events=n=>window.dataLayer.filter(c=>c[0]==='event'&&c[1]===n);
+      assert.equal(events('view_item').length,1);
+      assert.equal(events('view_item')[0][2].items[0].item_id,'dinosaur_home');
+      window.location.pathname='/en/escape-room-games/the-last-letter-before-the-storm/';
+      f.analytics.trackPageView();assert.equal(events('view_item').length,2);
+      const prevElement=globalThis.Element;
+      try{
+        globalThis.Element=class {closest(sel){return sel==='a[href]'?this:null;}};
+        const click=href=>listener({target:Object.assign(new Element(),{href})});
+        click('/en/checkout/?kind=ready&theme=private-id&setting=home');
+        click('/en/checkout/?kind=ready&theme=last-letter&setting=classroom');
+        assert.equal(events('begin_checkout').length,0);
+        click('/en/checkout/?kind=ready&theme=last-letter&setting=home');
+        assert.equal(events('begin_checkout').length,1);
+        assert.equal(events('product_checkout_click').length,1);
+        assert.equal(events('begin_checkout')[0][2].items[0].item_id,'last-letter_home');
+        click('/zh/samples/home/');
+        assert.equal(events('sample_click').length,1);
+        assert.equal(events('purchase').length,0);
+        assert.ok(!JSON.stringify(window.dataLayer).includes('private-id'));
+      }finally{if(prevElement===undefined)delete globalThis.Element;else globalThis.Element=prevElement;}
+    });
     await t.test('public conversions reach Plausible without enhanced consent and keep only known dimensions',async()=>{
       const f=await browser({pathname:'/en/samples/home/'});f.analytics.startAnalytics();
       f.analytics.trackConversionEvent('sample_download_success',{setting:'home',paper:'A4',email:'private@example.com',order_id:'private-order',text:'private'});
