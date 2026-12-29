@@ -1,3 +1,4 @@
+import {NextStories} from './familyWorkshop.jsx';
 import { t as translateUi, localHref } from "./i18n/index.mjs";import { ArrowRight, DownloadSimple, Printer, UsersThree, Lightbulb } from '@phosphor-icons/react';
 import { escapeProducts } from '../shared/escape-products.mjs';
 import { formatUsd } from '../shared/catalog.mjs';
@@ -71,7 +72,7 @@ export function EscapeGamesHub({ Link }) {
       <span className="eyebrow">{translateUi("PAPER ADVENTURE \xB7 PRINT, SHARE & DISCOVER")}</span>
       <h1>{translateUi("Printable escape room games for kids")}<span className="dot">.</span></h1>
       <p>{translateUi("Start free with The Sleeping Lighthouse. Compare group sizes, suggested ages and what you’ll need to cut or assemble for your next family game.")}</p>
-      <div className="eg-intro-actions"><a className="button" href="#paid-adventures">{translateUi("Browse the five paid games ")}<ArrowRight size={18} /></a><Link className="text-link" to={localHref(lighthouse.path)}>{translateUi("Try the free lighthouse game ")}<ArrowRight size={18} /></Link></div>
+      <div className="eg-intro-actions"><Link className="text-link" to={localHref("/en/escape-room-finder/")}>{translateUi("Find a game for your group")}</Link><a className="button" href="#paid-adventures">{translateUi("Browse the five paid games ")}<ArrowRight size={18} /></a><Link className="text-link" to={localHref(lighthouse.path)}>{translateUi("Try the free lighthouse game ")}<ArrowRight size={18} /></Link></div>
       <ul className="eg-series-facts"><li>{translateUi("1 complete free game")}</li><li>{translateUi("5 household games \xB7 US$9.99 each")}</li><li>{translateUi("English \xB7 A4 & US Letter")}</li></ul>
     </header>
 
@@ -111,5 +112,7 @@ export function EscapeGamesHub({ Link }) {
       <details><summary>{translateUi("Where can I get help with an order?")}</summary><p>{translateUi("Open ")}<Link to={localHref("/en/my-adventures/")}>{translateUi("My adventures")}</Link>{translateUi(" for purchased files, or visit the ")}<Link to={localHref("/en/help/")}>{translateUi("Help centre")}</Link>{translateUi(". Read the ")}<Link to={localHref("/en/refunds/")}>{translateUi("refund policy")}</Link>{translateUi(" before purchasing.")}</p></details>
     </div></section>
     <aside className="eg-small-puzzles"><div><h2>{translateUi("Just looking for one small puzzle?")}</h2><p>{translateUi("Try six independent codes, logic tasks and routes in our free puzzle workshop.")}</p></div><Link className="text-link" to={localHref("/en/escape-room-puzzles/")}>{translateUi("Open the free puzzle cards ")}<ArrowRight size={18} /></Link></aside>
-  </div></main>;
+  </div>
+  <NextStories items={['duo','diy','party','code']} />
+  </main>;
 }

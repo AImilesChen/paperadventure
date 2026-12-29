@@ -1,3 +1,4 @@
+import {NextStories} from './familyWorkshop.jsx';
 import {christmasDetailZh} from './christmasDetailZh.mjs';
 import {halloweenDetailZh} from './halloweenDetailZh.mjs';
 import {forestDetailZh} from './forestDetailZh.mjs';
@@ -148,6 +149,7 @@ export function CatalogPage({ Link, initialSetting = 'home', overview = false, c
       {!overview && setting === 'home' && <p className="catalog-contents-note"><Link to={localHref('/en/occasions/halloween/')}>{translateUi('Halloween adventure activities for kids')}</Link></p>}
       <GuideLinks Link={Link} setting={setting} />
     </section>
+    {setting==='home'?<NextStories items={['finder','hub','duo']} />:<NextStories items={['classroom','code']} />}
   </main>;
 }
 export function WorldsOverview({ Link, catalog }) {

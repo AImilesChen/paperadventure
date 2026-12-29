@@ -130,5 +130,15 @@
   "product:C10:name": "遗失的晨间气象简报 · 课堂版",
   "product:C10:description": "恢复三份晨间记录，操作纸质观测工具并完成经同伴核验的气象简报。",
   "product:C11:name": "蓝图接力：纸槽传信 · 课堂版",
-  "product:C11:description": "重建蓝图、折出纸槽，根据共享线索制作消息卡并测试传送效果。"
+  "product:C11:description": "重建蓝图、折出纸槽，根据共享线索制作消息卡并测试传送效果。",
+  "seo:/en/guides/diy-escape-room-for-kids/:title": "在家自制儿童密室逃脱｜三道纸上谜题",
+  "seo:/en/guides/diy-escape-room-for-kids/:description": "用三道原创纸上谜题在家布置儿童密室逃脱。附密码提示、答案和布置清单，不用买锁，还可以免费打印自己的暗号。",
+  "seo:/en/guides/escape-room-birthday-party-at-home/:title": "在家办密室生日派对｜6至12人分组攻略",
+  "seo:/en/guides/escape-room-birthday-party-at-home/:description": "为6、8、10或12个孩子筹备室内密室生日派对。按人数分队、计算打印份数、安排提示与共同结局，附免费游戏入口。",
+  "seo:/en/guides/two-player-printable-escape-rooms/:title": "双人可打印密室游戏｜家庭选择指南",
+  "seo:/en/guides/two-player-printable-escape-rooms/:description": "两个孩子在家玩什么密室？对比免费灯塔、免裁剪推理和纸艺地图的适龄建议、主持要求与准备材料，附轮换分工办法。",
+  "seo:/en/escape-room-finder/:title": "儿童密室游戏选择器｜按年龄人数挑选",
+  "seo:/en/escape-room-finder/:description": "按年龄、人数、家庭或课堂场景、预算和准备方式筛选可打印游戏。查看免费游戏、家庭推理故事和每款游戏的适用条件。",
+  "seo:/en/tools/secret-code-generator/:title": "免费儿童暗号生成器｜可打印密码纸",
+  "seo:/en/tools/secret-code-generator/:description": "将英文线索制作成字母移位或数字暗号，预览谜题并下载两页PDF，玩家谜题和成人答案分开打印。支持A4和美式信纸。"
 }

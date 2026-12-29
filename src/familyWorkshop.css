@@ -1,0 +1,64 @@
+.fw-page,.fw-next{--ink:#163b54;--teal:#07675e;--edge:#c5d9d8;color:var(--ink);overflow-wrap:anywhere}
+.fw-page{max-width:1160px;margin:0 auto;padding:clamp(24px,5vw,66px) 24px 72px}
+.fw-page :is(h1,h2,h3),.fw-next h2{font-family:'Bree Serif',Georgia,serif;font-weight:400;line-height:1.13;color:var(--ink);letter-spacing:-.018em;text-wrap:balance;margin:0 0 14px}
+.fw-page h1{font-size:clamp(2.25rem,5vw,4.25rem)}
+.fw-page h2,.fw-next h2{font-size:clamp(1.5rem,3vw,2.15rem)}
+.fw-page h3{font-size:1.5rem}
+.fw-page p{font-size:1.04rem;line-height:1.66;margin:10px 0 20px}
+.fw-page small,.fw-next small,.fw-mark{font-size:.85rem;line-height:1.55;display:block;font-weight:750;color:var(--teal)}
+.fw-intro{max-width:860px;margin-bottom:32px}
+.fw-mark{display:flex;gap:10px;align-items:center;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.fw-cover,.fw-studio{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(22px,4vw,54px);align-items:center}
+.fw-cover img{display:block;width:100%;max-height:400px;aspect-ratio:1.4;object-fit:cover;border-radius:40% 40% 18px 18px;box-shadow:0 7px 0 #fad48d}
+.fw-cover a,.fw-panel a{color:var(--teal);text-decoration:underline;text-underline-offset:4px;font-weight:800;display:inline-block;margin-bottom:18px}
+.fw-reading{max-width:740px;margin:42px auto 0}
+.fw-reading section{position:relative;border-top:1px solid var(--edge);padding:28px 0 12px}
+.fw-reading h2{padding-left:58px;min-height:44px}
+.fw-step{position:absolute;top:26px;left:0;background:#ffdf9f;border-radius:50%;display:grid;place-items:center;width:42px;height:42px;font-weight:900}
+.fw-reading pre,.fw-reading details{margin:15px 0 24px;padding:18px 24px;background:#e7f5f3;border-radius:12px;line-height:1.7;white-space:pre-wrap}
+.fw-reading summary{cursor:pointer;font-weight:800}
+.fw-reading table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+.fw-reading caption{color:var(--teal);padding:10px;font-weight:800}
+.fw-reading th,.fw-reading td{padding:12px 5px;border-bottom:1px solid var(--edge)}
+.fw-reading thead{background:#e7f5f3}
+.fw-next{max-width:1112px;width:calc(100% - 36px);margin:40px auto;padding:26px clamp(16px,3vw,34px);text-align:left;background:#f1f6ee;border:1px solid #d9e6dc;border-radius:20px}
+.fw-page .fw-next{width:100%}
+.fw-next>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}
+.fw-next a,.fw-result{color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;background:white;border:1px solid var(--edge);border-radius:13px;padding:16px;font-weight:800;line-height:1.4}
+.fw-next svg{flex:none;color:var(--teal)}
+.fw-next a:hover,.fw-result:hover{border-color:var(--teal);box-shadow:0 3px 0 #c3e1d9}
+.fw-page :focus-visible,.fw-next a:focus-visible{outline:3px solid #ad361e;outline-offset:4px}
+.fw-studio{grid-template-columns:minmax(280px,.72fr) minmax(0,1.3fr);align-items:start;gap:32px}
+.fw-panel,.fw-paper{min-width:0;border:1px solid var(--edge);border-radius:18px;padding:clamp(17px,3vw,30px);background:#edf7f5}
+.fw-field{display:grid;gap:6px;font-weight:800;font-size:.96rem;margin:16px 0 8px}
+.fw-panel>.fw-field:first-child{margin-top:0}
+.fw-field select,.fw-field textarea{width:100%;min-width:0;border:1px solid #95b5be;border-radius:10px;padding:10px 12px;color:var(--ink);background:white;font:inherit;font-size:1rem;min-height:46px;line-height:1.5}
+.fw-field textarea{resize:vertical;letter-spacing:.03em}
+.fw-panel [role=alert]{color:#9b2b19;font-weight:800}
+.fw-button,.fw-reset{display:flex;gap:8px;align-items:center;cursor:pointer;font:inherit;font-weight:850;min-height:44px}
+.fw-button{justify-content:center;width:100%;padding:12px 8px;border-radius:24px;background:var(--teal);color:white;border:1px solid var(--teal);margin-top:20px}
+.fw-light{margin:10px 0 14px;color:var(--teal);background:white}
+.fw-button:disabled{opacity:.48;cursor:not-allowed}
+.fw-button:hover:not(:disabled){background:var(--ink);color:white}
+.fw-reset{border:0;background:none;color:var(--teal);padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+.fw-result{display:grid;grid-template-columns:30% minmax(0,1fr);margin:14px 0;font-weight:500}
+.fw-result img{width:100%;border-radius:10px;aspect-ratio:1.15;object-fit:cover}
+.fw-result h3{margin:7px 0}
+.fw-result p{margin:6px 0 10px;font-size:.96rem}
+.fw-result strong{color:var(--teal)}
+.fw-paper{background:#fffdfa;border:1px solid #decfae;border-top:7px solid #f7bf68;box-shadow:0 10px 24px #19384b0b;position:sticky;top:16px}
+.fw-paper h2{margin:10px 0}
+.fw-key{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));margin:12px 0;font:700 clamp(.82rem,1.4vw,1.12rem)/1.9 monospace;text-align:center;border:1px solid var(--edge)}
+.fw-key b{display:block;background:#e6f4f2;color:#075b54}
+.fw-secret{margin:30px 0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:16px 6px}
+.fw-secret b{font:700 1.08rem monospace;text-align:center;border-bottom:1px solid;padding-bottom:24px}
+@media(max-width:820px){.fw-cover,.fw-studio{grid-template-columns:100%}.fw-paper{position:static}.fw-cover img{max-height:280px}.fw-page{padding-inline:16px}.fw-key{font-size:clamp(.73rem,3vw,1rem)}}
+@media(max-width:520px){.fw-result{grid-template-columns:100%;gap:12px}.fw-result img{aspect-ratio:2.1}.fw-reading table{font-size:.86rem}.fw-code .fw-panel{padding:16px}.fw-paper{padding:14px}.fw-secret{gap:14px 4px}}
+@media print{
+  body:has(.fw-code),body:has(.fw-code) #root{display:block!important;background:white!important;margin:0!important;padding:0!important}
+  body:has(.fw-code)>:not(#root),#root:has(.fw-code)>:not(.fw-code),.fw-code>:not(.fw-studio),.fw-code .fw-panel,.fw-code .fw-only-screen{display:none!important}
+  .fw-code,.fw-code .fw-studio,.fw-code .fw-paper{display:block!important;margin:0!important;padding:0!important;max-width:none!important;border:none!important;box-shadow:none!important;position:static!important}
+  .fw-code .fw-secret{grid-template-columns:repeat(16,1fr);gap:12pt 3pt}
+  .fw-code .fw-key{font-size:11pt}
+  .fw-code .fw-paper{break-inside:avoid}
+}

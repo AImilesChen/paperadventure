@@ -1,3 +1,6 @@
+import {matchedGames,paths as familyPaths,games as familyGames} from '../shared/family-search.mjs';
+import {makeClue,sheetPDF} from '../shared/clue-sheet.mjs';
+import {guidesForFamilies} from '../shared/family-search.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -264,8 +267,9 @@ test('guide hub connects its collection schema to actual articles and exposes us
   const collection = graph.find(item => item['@type'] === 'CollectionPage');
   const list = graph.find(item => item['@type'] === 'ItemList');
   assert.equal(collection.mainEntity['@id'], list['@id']);
-  assert.equal(list.numberOfItems, guides.length);
-  assert.deepEqual(list.itemListElement.map(item => [item.position, item.name, item.url]), guides.map((guide, i) => [i + 1, guide.title, 'https://paperadventure.app' + guide.path]));
+  const allGuides=[...guides,...guidesForFamilies.map(([path])=>pageFor(path))];
+  assert.equal(list.numberOfItems, allGuides.length);
+  assert.deepEqual(list.itemListElement.map(item => [item.position, item.name, item.url]), allGuides.map((guide, i) => [i + 1, guide.title, 'https://paperadventure.app' + guide.path]));
   assert.equal(graph.find(item => item['@type'] === 'Article' || item['@type'] === 'FAQPage'), undefined);
   assert.match(html, /<h1>Printable Adventure Game Guides for Parents &amp; Teachers/);
   for (const id of ['choose-setting','read-guides','see-materials','prepare-to-play','guide-questions']) {
@@ -307,6 +311,60 @@ test('family search pages expose localized preparation, comparison and next step
       assert.ok(main?.includes(lang === 'en' ? en : zh), path);
       assert.ok(main.includes('href="' + destination + '"'), path);
       assert.ok(html.includes('rel="canonical" href="https://paperadventure.app' + path + '"'), path);
+    }
+  }
+});
+
+test('family finder respects household licences, prep modes and exact size limits',()=>{
+  const find=opts=>matchedGames({place:'home',players:4,age:9,budget:'all',prep:'any',...opts}).map(g=>g.id);
+  assert.deepEqual(find({place:'class',players:35}),['classroom']);
+  assert.deepEqual(find({place:'class',budget:'paid'}),[]);
+  assert.deepEqual(find({place:'party',age:6,players:12}),['birthday']);
+  assert.deepEqual(find({budget:'paid',players:6,prep:'no-cut'}),['last-letter','midnight-masquerade']);
+  assert.deepEqual(find({age:8,budget:'paid'}),[]);
+  assert.equal(find({age:7,players:5})[0],'sleeping-lighthouse');
+  assert.ok(!find({prep:'simple'}).includes('fold-city'));
+  for(const players of [0,1,4.5,36,NaN])assert.deepEqual(find({players}),[]);
+  for(const game of familyGames){
+    assert.ok(find({players:game.max}).includes(game.id));
+    assert.ok(!find({players:game.max+1}).includes(game.id));
+  }
+});
+test('printable code worksheets use separate player and host sheets with a valid cross-reference table',()=>{
+  for(const bad of ['', '   ', '123', '北京', 'hi\nthere', 'x'.repeat(81)])assert.equal(makeClue(bad,'shift'),null);
+  assert.deepEqual(makeClue('aZ','shift',3).rows,[['D','C']]);
+  assert.deepEqual(makeClue('book  a!','numbers').rows,[['2','15','15','11','/','1','!']]);
+  for(const mode of ['shift','numbers'])for(const paper of ['A4','Letter']){
+    const clue=makeClue('Z'.repeat(80),mode,25);
+    assert.equal(clue.rows.length,5);
+    const doc=new TextDecoder().decode(sheetPDF(clue,paper));
+    const parts=doc.split('endstream');
+    assert.match(parts[0],/PLAYER/);assert.doesNotMatch(parts[0],/Answer key/);
+    assert.match(parts[1],/Answer key/);assert.match(parts[1],/HOST/);
+    assert.ok(doc.includes(paper==='A4'?'595 842':'612 792'));
+    const offset=Number(doc.split('startxref\n')[1].split('\n')[0]);
+    assert.equal(doc.slice(offset,offset+4),'xref');
+  }
+});
+test('family resources are indexable, language matched and connect each paid game from five or more sources',async()=>{
+  for(const lang of ['en','zh']){
+    const local=path=>path.replace('/en/','/'+lang+'/');
+    const sources=new Map(familyGames.map(g=>[local(g.path),new Set()]));
+    for(const page of publicPages.filter(p=>p.indexable&&p.locale===lang)){
+      const doc=await read(page.path);
+      const main=doc.match(/<main\b[\s\S]*?<\/main>/)?.[0]||'';
+      for(const [target,links] of sources)if(target!==page.path&&main.includes('href="'+target+'"'))links.add(page.path);
+    }
+    for(const [path,links] of sources)assert.ok(links.size>=5,path+' links '+links.size);
+    for(const [key,url] of Object.entries(familyPaths)){
+      const p=local(url),html=await read(p);
+      assert.equal(pageFor(p).indexable,true);
+      const main=html.match(/<main\b[\s\S]*?<\/main>/)?.[0]||'';
+      assert.equal((main.match(/<h1>/g)||[]).length,1,p);
+      assert.ok(!main.includes(lang==='zh'?'href="/en/':'href="/zh/'),p);
+      if(key==='party')assert.ok(main.includes(lang==='zh'?'<td>25</td><td>43</td>':'<td>21</td><td>32</td>'));
+      if(key==='code')assert.ok(main.includes('A1Z26'));
+      if(key==='finder')assert.equal((main.match(/<select/g)||[]).length,5);
     }
   }
 });

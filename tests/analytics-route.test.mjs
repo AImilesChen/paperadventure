@@ -188,6 +188,37 @@ test('released analytics separates cookieless statistics from consent-based meas
         assert.ok(!JSON.stringify(window.dataLayer).includes('private-id'));
       }finally{if(prevElement===undefined)delete globalThis.Element;else globalThis.Element=prevElement;}
     });
+    await t.test('code tool has no collectors and clean resource referrals retain only immediate product context',async()=>{
+      const onTool=await browser({pathname:'/zh/tools/secret-code-generator/',saved:grant});
+      onTool.analytics.startAnalytics();
+      assert.equal(onTool.scripts.length,0);
+      const unsafe=await browser({pathname:'/en/escape-room-finder/',saved:grant,referrer:'https://paperadventure.app/en/tools/secret-code-generator/?message=secret'});
+      unsafe.analytics.startAnalytics();
+      assert.equal(unsafe.scripts.length,0);
+      const f=await browser({pathname:'/en/escape-room-games/the-last-letter-before-the-storm/',saved:grant,referrer:'https://paperadventure.app/en/escape-room-finder/'});
+      let listen;
+      document.addEventListener=(name,handler)=>{if(name==='click')listen=handler;};
+      window.addEventListener=()=>{};
+      f.analytics.wireAnalyticsEvents();f.analytics.startAnalytics();f.analytics.trackPageView();
+      const hits=name=>window.dataLayer.filter(c=>c[1]===name);
+      assert.equal(hits('resource_game_open').length,1);
+      assert.equal(hits('resource_game_open')[0][2].source,'finder');
+      f.analytics.trackConversionEvent('finder_filter',{filter:'players',message:'never-send-this'});
+      f.analytics.trackConversionEvent('finder_filter',{filter:'never-send-this'});
+      assert.equal(hits('finder_filter').length,1);
+      const previous=globalThis.Element;
+      try{
+        globalThis.Element=class {closest(sel){return sel==='a[href]'?this:null;}};
+        const buy=()=>listen({target:Object.assign(new Element(),{href:'/en/checkout/?kind=ready&theme=last-letter&setting=home'})});
+        buy();assert.equal(hits('resource_checkout_click')[0][2].source,'finder');
+        window.location.pathname='/en/';f.analytics.trackPageView();
+        window.location.pathname='/en/escape-room-games/the-last-letter-before-the-storm/';f.analytics.trackPageView();buy();
+        assert.equal(hits('resource_checkout_click').length,1);
+        assert.equal(hits('resource_game_open').length,1);
+        assert.equal(hits('purchase').length,0);
+        assert.ok(!JSON.stringify(window.dataLayer).includes('never-send-this'));
+      }finally{if(previous===undefined)delete globalThis.Element;else globalThis.Element=previous;}
+    });
     await t.test('public conversions reach Plausible without enhanced consent and keep only known dimensions',async()=>{
       const f=await browser({pathname:'/en/samples/home/'});f.analytics.startAnalytics();
       f.analytics.trackConversionEvent('sample_download_success',{setting:'home',paper:'A4',email:'private@example.com',order_id:'private-order',text:'private'});

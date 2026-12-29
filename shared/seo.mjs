@@ -1,3 +1,5 @@
+import {pageFor} from './page-manifest.mjs';
+import {guidesForFamilies} from './family-search.mjs';
 import {basePath,routeLocale,localePath,htmlLanguage} from './locale.mjs';
 import {translate} from './locale-text.mjs';
 import {localizedProduct} from './seo-localization.mjs';
@@ -20,7 +22,8 @@ function englishPageSchema(page, release, origin = 'https://paperadventure.app')
   if(page.path==='/en/contact/'){graph[0]['@type']='ContactPage';graph[0].about={'@id':publisher['@id']};}
   if (!page.indexable) return { '@context': 'https://schema.org', '@graph': graph };
   const crumbs = [{ name: 'Home', url: origin + '/en/' }];
-  const guide = guideFor(page.path);
+  const family=guidesForFamilies.find(([url])=>url===page.path);
+  const guide = guideFor(page.path) || (family && {...page,image:family[1],date:'2026-12-29'});
   if (page.path === '/en/sudoku/how-to-play/') {
     crumbs.push({name:'Sudoku',url:origin+'/en/sudoku/'});
     graph.push({'@type':'Article','@id':url+'#article',headline:page.title,description:page.description,author:{'@id':publisher['@id']},publisher:{'@id':publisher['@id']},mainEntityOfPage:{'@id':url+'#page'},inLanguage:'en',isAccessibleForFree:true});
@@ -53,7 +56,8 @@ function englishPageSchema(page, release, origin = 'https://paperadventure.app')
   if (page.path === '/en/guides/') {
     graph[0]['@type'] = 'CollectionPage';
     graph[0].mainEntity = { '@id': url + '#guides' };
-    graph.push({ '@type': 'ItemList', '@id': url + '#guides', name: 'Printable adventure game guides', numberOfItems: guides.length, itemListElement: guides.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, url: origin + item.path })) });
+    const allGuides=[...guides,...guidesForFamilies.map(([path])=>({...pageFor(localePath(path,page.locale||'en')),path}))];
+    graph.push({ '@type': 'ItemList', '@id': url + '#guides', name: 'Printable adventure game guides', numberOfItems: allGuides.length, itemListElement: allGuides.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, url: origin + item.path })) });
   }
   if (page.path === '/en/occasions/birthday/') {
     graph[0]['@type'] = 'CollectionPage';

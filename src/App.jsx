@@ -1,3 +1,5 @@
+import {FamilyWorkshop} from './familyWorkshop.jsx';
+import {paths as familyPaths} from '../shared/family-search.mjs';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 import { basePath, routeLocale, htmlLanguage } from '../shared/locale.mjs';
 import './i18n/locale.css';
@@ -356,6 +358,7 @@ export function App({ initialPublicRelease = readPublicRelease() } = {}) {
   if (route === '/en/escape-room-games/the-sleeping-lighthouse/play/') page = <LighthousePlay Link={Link} />;else
   if (route === '/en/about/') page = <AboutPage />;else
   if (route === '/en/contact/') page = <ContactPage />;else
+  if (Object.values(familyPaths).includes(route)) page = <FamilyWorkshop key={route} kind={Object.keys(familyPaths).find(k=>familyPaths[k]===route)} />;else
   if (route === '/en/guides/') page = <GuidesHub Link={Link} />;else
   if (route.startsWith('/en/guides/')) page = <GuideArticle Link={Link} route={route} />;else
   if (route === '/en/occasions/christmas/') page = <ChristmasOccasion Link={Link} catalog={runtimeCatalog} runtime={runtime} />;else
