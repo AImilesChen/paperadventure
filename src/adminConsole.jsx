@@ -51,8 +51,14 @@ function AdminLogin({error}){
 }
 function Overview({location}){
  const resource=useData('/summary'+location.search),params=new URLSearchParams(location.search);
- return <><div className="admin-notice"><A to="/admin/analytics/">访问统计 →</A>：查看访客、国家、来源和热门页面。</div><div className="admin-range" role="group" aria-label="统计周期">{[[1,'今天'],[7,'近 7 天'],[30,'近 30 天']].map(([days,name])=><button key={days} aria-pressed={Number(params.get('days')||7)===days} onClick={()=>go('/admin/?days='+days)}>{name}</button>)}</div><Loading resource={resource}>{d=><>
+ return <><div className="admin-notice"><A to="/admin/analytics/">访问统计 →</A>：查看访客、国家、来源和热门页面。</div><div className="admin-range" role="group" aria-label="统计周期">{[[1,'今天'],[7,'近 7 天'],[28,'近 28 天'],[30,'近 30 天']].map(([days,name])=><button key={days} aria-pressed={Number(params.get('days')||7)===days} onClick={()=>go('/admin/?days='+days)}>{name}</button>)}</div><Loading resource={resource}>{d=><>
   <div className="admin-metrics">{[['新增注册用户',d.registered,'成功 Google 登录；不含运营账号'],['正式付款订单',d.paid_orders,'所选期间确认付款'],['正式收款',money(d.paid_amount),'所选期间订单金额，未扣费用'],['期间已核对退款',money(d.period_refund_amount),'成功退款，按退款创建时间归属']].map(([title,value,note])=><article key={title}><span>{title}</span><strong>{value}</strong><small>{note}</small></article>)}</div>
+  {d.conversions && <section className="admin-panel">
+    <h2>游戏成交与文件交付</h2>
+    <p>最近 {d.days} 个完整日（UTC，不含今天）。仅统计正式美元游戏订单，排除运营账号、测试订单和点数。</p>
+    <p>付款 <strong>{d.conversions.purchase}</strong> 单 · 付款总额（退款前） <strong>{money(d.conversions.gross_usd_cents)}</strong> · 已全额退款 {d.conversions.refunded_orders} 单</p>
+    <p>其中有文件提供记录 <strong>{d.conversions.orders_with_files}</strong> 单。按付款订单去重，包含预览原文件和后续补领，不代表已保存到设备。</p>
+  </section>}
   {d.refund_unreconciled>0&&<Notice>有 {d.refund_unreconciled} 笔历史退款尚未补齐明细，期间退款统计暂不包含这些未核对记录。</Notice>}
   <div className="admin-two-columns"><section className="admin-panel"><h2>先处理这些事</h2><div className="admin-todo-links">{[['/admin/messages/?status=unread','未读留言',d.unread],['/admin/refunds/?mode=all&decision=pending','待审核退款申请',d.pending_refunds],['/admin/exceptions/','正式订单交付异常',d.delivery_exceptions],['/admin/exceptions/','邮件发送失败',d.mail_attention]].map(([path,title,count])=><A key={title} to={path}><span>{title}</span><strong>{count} →</strong></A>)}</div></section><section className="admin-panel"><h2>累计正式收款</h2><dl className="admin-facts"><div><dt>累计已收</dt><dd>{money(d.paid_total)}</dd></div><div><dt>累计成功退款</dt><dd>{money(d.refunded_total)}</dd></div><div><dt>退款后收款</dt><dd>{money(d.net_total)}</dd></div></dl><p className="admin-muted">未扣 Stripe 手续费、AI 和其他成本，不代表利润。</p><div className="admin-mode-counts">{d.modes.map(m=><span key={m.payment_mode}><Badge value={m.payment_mode}/>{m.total} 笔订单</span>)}</div></section></div>
   <p className="admin-muted">统计开始：{date(d.since)} UTC。旧记录缺失注册时间时不推算；测试和模式待核对订单不计入正式收款。</p>

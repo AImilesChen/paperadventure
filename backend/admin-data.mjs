@@ -64,9 +64,25 @@ const attentionSql=`SELECT 'feedback' source_kind,id,notification_status status,
  UNION ALL SELECT 'support',n.case_id,n.status,n.attempts FROM support_case_notifications n JOIN support_cases s ON s.id=n.case_id WHERE n.status='attention' AND NOT EXISTS(SELECT 1 FROM admin_exception_archives ea WHERE ea.order_id=s.order_id AND ea.restored_at IS NULL)
  UNION ALL SELECT r.source_kind,r.source_id,r.status,r.attempts FROM admin_replies r WHERE r.status='attention' AND NOT EXISTS(SELECT 1 FROM support_cases s JOIN admin_exception_archives ea ON ea.order_id=s.order_id AND ea.restored_at IS NULL WHERE r.source_kind='support' AND s.id=r.source_id)`;
 export async function summary(env,params) {
- const days=[1,7,30].includes(Number(params.get('days')))?Number(params.get('days')):7;
+ const days=[1,7,28,30].includes(Number(params.get('days')))?Number(params.get('days')):7;
  const from=new Date();from.setUTCHours(0,0,0,0);from.setUTCDate(from.getUTCDate()-days+1);
  const since=from.toISOString().slice(0,19).replace('T',' ');
+ // Completed UTC days for acquisition review. Keep finance totals (which include today) intact.
+ const end=new Date();end.setUTCHours(0,0,0,0);
+ const start=new Date(end.getTime()-days*86400000);
+ const stamp=date=>date.toISOString().slice(0,19).replace('T',' ');
+ const conversions=await q(env,`SELECT COUNT(*) AS purchase,
+   COALESCE(SUM(o.amount_total),0) AS gross_usd_cents,
+   COALESCE(SUM(CASE WHEN EXISTS (
+     SELECT 1 FROM order_evidence e WHERE e.order_id=o.id AND e.event='file_served'
+       AND json_extract(e.details_json,'$.role') IN ('player','guide','bundle')
+   ) THEN 1 ELSE 0 END),0) AS orders_with_files,
+   COUNT(CASE WHEN o.status='refunded' THEN 1 END) AS refunded_orders
+   FROM admin_order_ledger o
+   WHERE o.payment_mode='live' AND o.currency='USD' AND o.paid_at>=? AND o.paid_at<?
+   AND o.product_kind IN ('ready','custom')
+   AND NOT EXISTS (SELECT 1 FROM account_profiles a WHERE a.email_hash=o.purchaser_email_hash AND a.is_operator=1)`,
+   stamp(start),stamp(end)).first();
  const sales=await q(env,`SELECT COUNT(*) paid_orders,COALESCE(SUM(amount_total),0) paid_amount FROM admin_order_ledger WHERE payment_mode='live' AND paid_at>=?`,since).first();
  const refunds=await q(env,`SELECT COALESCE(SUM(refunded_amount),0) refunded_total FROM admin_order_ledger WHERE payment_mode='live' AND paid_at IS NOT NULL`).first();
  // Cumulative refund snapshots cannot be added as per-period refund transactions.
@@ -79,7 +95,7 @@ export async function summary(env,params) {
  const attention=await q(env,`SELECT COUNT(*) total FROM (${attentionSql})`).first();
  const periodRefund=await q(env,"SELECT COALESCE(SUM(amount),0) amount FROM admin_refund_transactions WHERE mode='live' AND status='succeeded' AND provider_created>=?",Math.floor(from.getTime()/1000)).first();
  const refundUnreconciled=await q(env,"SELECT COUNT(*) total FROM admin_order_ledger o WHERE o.payment_mode='live' AND o.refunded_amount>COALESCE((SELECT SUM(t.amount) FROM admin_refund_transactions t WHERE t.order_id=o.id AND t.status='succeeded'),0)").first();
- return {days,since,timezone:'UTC',...sales,...refunds,period_refund_amount:periodRefund.amount,refund_unreconciled:refundUnreconciled.total,paid_total:lifetime.paid_total,net_total:lifetime.paid_total-refunds.refunded_total,registered:users.registered,unread:unread.unread,pending_refunds:requests.pending,delivery_exceptions:exceptions.delivery,mail_attention:attention.total,modes};
+ return {days,since,timezone:'UTC',conversions:{...conversions,from:stamp(start),until:stamp(end)},...sales,...refunds,period_refund_amount:periodRefund.amount,refund_unreconciled:refundUnreconciled.total,paid_total:lifetime.paid_total,net_total:lifetime.paid_total-refunds.refunded_total,registered:users.registered,unread:unread.unread,pending_refunds:requests.pending,delivery_exceptions:exceptions.delivery,mail_attention:attention.total,modes};
 }
 export async function orderDetail(env,id) {
  const order=await q(env,'SELECT * FROM admin_order_ledger WHERE id=?',id).first();

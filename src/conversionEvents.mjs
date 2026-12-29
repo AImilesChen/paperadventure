@@ -1,7 +1,7 @@
 // Public funnel actions only. Values come from catalog/UI enums, never user text.
 export const conversionGoalNames = Object.freeze([
   'sudoku_board_switch', 'sudoku_board_play', 'sudoku_board_signin', 'sudoku_learning_click',
-  'home_sample_click', 'sample_download_success',
+  'home_sample_click', 'sample_click', 'paid_game_view', 'sample_download_success',
   'sample_browse_themes', 'product_checkout_click',
   'puzzle_select', 'puzzle_attempt', 'puzzle_solved', 'puzzle_hint_open', 'puzzle_pdf_download', 'puzzle_game_click',
   'escape_start_click', 'escape_game_start', 'escape_stage_complete', 'escape_hint_open', 'escape_game_complete', 'escape_pdf_download',
@@ -35,8 +35,8 @@ export function conversionProperties(name, properties = {}) {
     return { setting, paper: properties.paper };
   }
   // Theme identity is derived from the public catalog route, never arbitrary text.
-  if (name === 'product_checkout_click') {
-    if (!['dinosaur','space','forest','halloween','christmas','ocean','museum','library','weather','workshop'].includes(properties.theme)) return null;
+  if (name === 'product_checkout_click' || name === 'paid_game_view') {
+    if (!['dinosaur','space','forest','halloween','christmas','ocean','museum','library','weather','workshop','midnight-masquerade','thirteenth-hour','seventh-carriage','last-letter','fold-city'].includes(properties.theme)) return null;
     return { setting, theme: properties.theme };
   }
   return { setting };

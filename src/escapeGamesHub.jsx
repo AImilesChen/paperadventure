@@ -69,8 +69,8 @@ export function EscapeGamesHub({ Link }) {
     <nav className="lh-breadcrumb" aria-label={translateUi("Breadcrumb")}><Link to={localHref("/en/")}>{translateUi("Home")}</Link><span aria-hidden="true">/</span><span aria-current="page">{translateUi("Escape adventures")}</span></nav>
     <header className="eg-intro">
       <span className="eyebrow">{translateUi("PAPER ADVENTURE \xB7 PRINT, SHARE & DISCOVER")}</span>
-      <h1>{translateUi("Six paper adventures.")}<br />{translateUi("Find your way in")}<span className="dot">.</span></h1>
-      <p>{translateUi("Printable escape room games for kids and families. Follow a mystery, share secret clues or reshape a paper city. Start with a complete free game, then choose a different way to play.")}</p>
+      <h1>{translateUi("Printable escape room games for kids")}<span className="dot">.</span></h1>
+      <p>{translateUi("Start free with The Sleeping Lighthouse. Compare group sizes, suggested ages and what you’ll need to cut or assemble for your next family game.")}</p>
       <div className="eg-intro-actions"><a className="button" href="#paid-adventures">{translateUi("Browse the five paid games ")}<ArrowRight size={18} /></a><Link className="text-link" to={localHref(lighthouse.path)}>{translateUi("Try the free lighthouse game ")}<ArrowRight size={18} /></Link></div>
       <ul className="eg-series-facts"><li>{translateUi("1 complete free game")}</li><li>{translateUi("5 household games \xB7 US$9.99 each")}</li><li>{translateUi("English \xB7 A4 & US Letter")}</li></ul>
     </header>
@@ -88,10 +88,10 @@ export function EscapeGamesHub({ Link }) {
     </section>
 
     <section id="compare-adventures" className="eg-section eg-compare" aria-labelledby="eg-compare-title">
-      <span className="eyebrow">{translateUi("FIND YOUR GROUP\u2019S KIND OF CHALLENGE")}</span><h2 id="eg-compare-title">{translateUi("Same table. Different discoveries.")}</h2><p>{translateUi("Choose by what players actually do, as well as by the story.")}</p>
+      <span className="eyebrow">{translateUi("FIND YOUR GROUP\u2019S KIND OF CHALLENGE")}</span><h2 id="eg-compare-title">{translateUi("Compare age, group size, price and setup")}</h2><p>{translateUi("All six Paper Adventure games are in English. Use the preparation steps to judge setup difficulty. Play times have not been measured.")}</p>
       <div className="eg-comparison" role="list">
-        <div className="eg-comparison-row" role="listitem"><div><span className="eg-mechanic">{translateUi("Start free")}</span><h3><Link to={localHref(lighthouse.path)}>{translateUi("The Sleeping Lighthouse")}</Link></h3></div><p>{translateUi("Arrange, compare and turn a paper lens; combine three findings in a final task.")}</p><p className="eg-comparison-prep">{translateUi("Adult-handled cutting \xB7 no glue")}</p></div>
-        {games.map((game) => <div className="eg-comparison-row" role="listitem" key={game.id}><div><span className="eg-mechanic">{translateUi(game.mechanic)}</span><h3><Link to={localHref(game.path)}>{translateUi(game.title)}</Link></h3></div><p>{translateUi(game.action)}</p><p className="eg-comparison-prep">{translateUi(game.prep)}</p></div>)}
+        <div className="eg-comparison-row" role="listitem"><div><span className="eg-mechanic">{translateUi("Start free")}</span><h3><Link to={localHref(lighthouse.path)}>{translateUi("The Sleeping Lighthouse")}</Link></h3></div><p><strong>{translateUi("Ages 7–12 · 2–6 players · Free")}</strong><br />{translateUi("Arrange, compare and turn a paper lens; combine three findings in a final task.")}</p><p className="eg-comparison-prep">{translateUi("Adult-handled cutting \xB7 no glue")}</p></div>
+        {games.map((game) => <div className="eg-comparison-row" role="listitem" key={game.id}><div><span className="eg-mechanic">{translateUi(game.mechanic)}</span><h3><Link to={localHref(game.path)}>{translateUi(game.title)}</Link></h3></div><p><strong>{translateUi("Ages 9+ · ")}{translateUi(game.players)} · {formatUsd(game.unitAmount)}</strong><br />{translateUi(game.action)}</p><p className="eg-comparison-prep">{translateUi(game.prep)}</p></div>)}
       </div>
     </section>
 

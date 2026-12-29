@@ -76,7 +76,7 @@ test('the resource page is indexable with a six-item collection, not a paid prod
 
 test('built search HTML contains every puzzle, download destination and contextual entry', async () => {
   const html = await readFile('dist/client' + puzzlePath + 'index.html', 'utf8');
-  assert.match(html, /<title>Free Escape Room Puzzles for Kids \| Paper Adventure<\/title>/);
+  assert.match(html, /<title>Free Escape Room Puzzles to Print or Play Online \| Paper Adventure<\/title>/);
   assert.ok(html.includes('href="https://paperadventure.app' + puzzlePath + '"'));
   assert.equal((html.match(/class="puzzle-card(?: [^"]*)?"/g) || []).length, 6);
   for (const p of freePuzzles) {
