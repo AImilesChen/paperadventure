@@ -1,3 +1,4 @@
+import {Reading} from './reading/Reading.jsx';
 import {NextStories} from './familyWorkshop.jsx';
 import {christmasDetailZh} from './christmasDetailZh.mjs';
 import {halloweenDetailZh} from './halloweenDetailZh.mjs';
@@ -150,7 +151,7 @@ export function CatalogPage({ Link, initialSetting = 'home', overview = false, c
       <GuideLinks Link={Link} setting={setting} />
     </section>
     {setting==='home'?<NextStories items={['finder','hub','duo']} />:<NextStories items={['classroom','code']} />}
-  </main>;
+  <Reading /></main>;
 }
 export function WorldsOverview({ Link, catalog }) {
   const all = mergedWorlds(catalog);
@@ -168,7 +169,7 @@ export function WorldsOverview({ Link, catalog }) {
         </section>;
       })}
     </div>
-  </main>;
+  <Reading /></main>;
 }
 
 export function ThemeDetailPage({ Link, themeId, selectedSetting, catalog, runtime }) {
@@ -288,7 +289,7 @@ function ThemeDetailContent({Link,themeId,selectedSetting,catalog,runtime,baseCo
       {edition.alternateWording && <aside className="theme-story-wording"><strong>{translateUi("Classroom wording choice")}</strong><p>{translateUi("The default story uses the neutral \u201C")}{translateUi(edition.title)}{translateUi("\u201D wording. An adult can choose \u201C")}{translateUi(edition.alternateWording.title)}{translateUi("\u201D when that version is available. Both use the same puzzles and answers; the choice is never inferred from a child\u2019s background.")}</p></aside>}
       <section className="theme-detail-section theme-choose" aria-labelledby="theme-choose-heading"><div className="theme-detail-heading"><span className="eyebrow">{translateUi("CHOOSE YOUR NEXT STEP")}</span><h2 id="theme-choose-heading">{celebrationHome ? translateUi("Get the complete free game, or create your own") : translateUi("Get this story, or create your own")}</h2><p>{celebrationHome ? translateUi("This complete free game includes all five checkpoints and the ending. Custom creation is a separate new adventure.") : translateUi("The ready-made game has a fixed story and answers. Custom creation is a separate new adventure.")}</p></div><div className="theme-choice-grid"><article><span className="eyebrow">{translateUi("READY-MADE \xB7 ")}{translateUi(label.toUpperCase())}</span><h3>{translateUi(edition.title)}</h3><p>{translateUi("The Player Pack and ")}{translateUi(guide)}{translateUi(" described on this page, in A4 and US Letter. No AI rewrite is included.")}</p><strong>{free ? translateUi('Free') : (christmasHome || halloweenHome || forestHome || spaceHome || dinosaurHome) && !catalog ? translateUi('Home pack options') : (workshopClassroom || museumClassroom || libraryClassroom || weatherClassroom) && !catalog ? translateUi('Classroom pack options') : offer ? translateUi((runtime?.checkoutMode === 'test' && testPack ? 'Stripe test price ' : 'Price ') + formatUsd(offer.unitAmount)) : translateUi('Availability pending')}</strong>{free ? <Link className="button" to={localHref(`/en/samples/${setting}/`)}>{celebrationHome ? translateUi("Download the complete free Home game") : <>{translateUi("Get the free ")}{translateUi(label)}{translateUi(" game")}</>} <DownloadSimple size={18} /></Link> : purchasable ? <Link className="button" to={localHref(`/en/checkout/?kind=ready&theme=${theme.id}&setting=${setting}`)}>{runtime?.checkoutMode === 'test' ? translateUi('Open test checkout') : translateUi('Get this ready-made pack')} <ArrowRight size={18} /></Link> : (christmasHome || halloweenHome || forestHome || spaceHome || dinosaurHome) && !catalog ? <Link className="button-quiet" to={localHref("/en/for-home/")}>{translateUi("Browse Home pack options ")}<ArrowRight size={18} /></Link> : (workshopClassroom || museumClassroom || libraryClassroom || weatherClassroom) && !catalog ? <Link className="button-quiet" to={localHref("/en/for-classroom/")}>{translateUi("Browse Classroom pack options ")}<ArrowRight size={18} /></Link> : <p className="theme-unavailable">{retired ? translateUi('This former edition is closed to new orders.') : translateUi('This ready-made edition is not available to order yet.')}</p>}{testPack && <small>{translateUi("Stripe test mode uses test cards only and does not charge real money.")}</small>}</article><article><span className="eyebrow">{translateUi("CUSTOM ADVENTURE")}</span><h3>{translateUi("Make a different story")}</h3><p>{translateUi("Use this world as a starting point, then choose your own players, place and story direction. This creates a separate game.")}</p><strong>{translateUi("Custom ")}{translateUi(label)}{translateUi(" plan after payment \xB7 ")}{translateUi(formatUsd(offerFor('custom', setting).unitAmount))}</strong><Link className="button-quiet" to={localHref(`/en/create/?theme=${theme.id}&setting=${setting}`)}>{translateUi("Explore custom creation ")}<ArrowRight size={18} /></Link></article></div>{story?.[otherSetting] && theme.availableSettings?.includes(otherSetting) && <p className="theme-edition-foot">{translateUi("Looking for a different group? ")}<Link to={localHref(url(otherSetting))}>{translateUi("See \u201C")}{translateUi(story[otherSetting].title)}{translateUi("\u201D for ")}{otherSetting === 'home' ? translateUi('home') : translateUi('the classroom')} <ArrowRight size={17} /></Link></p>}</section>
     </div>
-  </main>;
+  <Reading /></main>;
 }
 
 export function PricingPageV13({ Link }) {

@@ -1,3 +1,4 @@
+import {Reading} from './reading/Reading.jsx';
 import { t as baseCopy, localHref, currentLocale } from "./i18n/index.mjs";import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
 import { formatUsd } from '../shared/catalog.mjs';
 import allPreviews from './christmasHomeEditionPreviewAssets.json';
@@ -47,5 +48,5 @@ export function ChristmasOccasion({ Link, catalog, runtime }) {
 
     <section className="birthday-shell birthday-section birthday-faq" aria-labelledby="christmas-questions"><div><span className="eyebrow">{translateUi("BEFORE YOUR CHRISTMAS ACTIVITY")}</span><h2 id="christmas-questions">{translateUi("A few practical questions")}<span className="dot">.</span></h2></div><div>{questions.map(([question, answer]) => <details key={question}><summary>{translateUi(question)}</summary><p>{translateUi(answer)}</p></details>)}</div></section>
     <section className="birthday-shell birthday-finish"><span className="eyebrow">{translateUi("OPEN THE PAPER WORKSHOP")}</span><h2>{translateUi("A shared story for your Christmas table")}<span className="dot">.</span></h2><p>{translateUi("Explore the game, inspect the folding demonstrations and see its current purchase options.")}</p><div className="birthday-actions"><Link className="button" to={localHref(gamePath)}>{translateUi("Explore the Christmas game ")}<ArrowRight size={18} /></Link><Link className="text-link" to={localHref("/en/samples/home/")}>{translateUi("Try a complete free adventure ")}<ArrowRight size={18} /></Link></div><p className="birthday-note">{translateUi("The free option is Celebration Home: The Missing Birthday Chest, a separate birthday story with a Player Pack and Host Guide. The Christmas game is a paid pack.")}</p></section>
-  </main>;
+  <Reading /></main>;
 }

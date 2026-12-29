@@ -1,0 +1,124 @@
+{
+  "/en/credits/": [
+    {
+      "heading": "How far will one balance go?",
+      "paragraphs": [
+        "Suppose you have five credits and want to play a Sudoku level and an escape puzzle this evening. On the Sudoku board you spend one credit to see a thinking hint. You spot the move yourself. Four credits remain. Later you open the first hint in an online escape puzzle. That step is free, so the balance still reads four. You can stop there, finish the puzzle with a friend and leave the remaining credits for another day.",
+        "Now try a different decision with the same starting balance. In one escape puzzle you read the free hint and unlock the second hint for one credit. Moving from that hint to the third brings your spending on this puzzle to three credits in total. The extra cost is two. If you then decide to read the explained answer for that same version, the final step costs two more. You have used all five credits. Opening the explanation again lets you review the reasoning without spending another five."
+      ]
+    },
+    {
+      "heading": "What to check before spending a credit",
+      "paragraphs": [
+        "Read the wording beside the control while the puzzle is still in front of you. A prompt about where to look can leave you with a satisfying last step. An answer can be useful when you want to check how the evidence fits together. If two people share a screen, agree on the kind of help you want before either person opens it. Once the explanation is visible, both players may see the solution.",
+        "For a Sudoku upgrade, compare the board position with the one where you opened the thinking hint. The example price for an upgrade applies to that position. After you enter a digit, check the offer again before making a new choice. For questions about a balance, note the game, the action you selected and the amount displayed. Check which account or guest browser you were using. A screenshot of a puzzle is rarely necessary to explain a difference between two balances. Keep passwords and payment details out of any message you send."
+      ]
+    }
+  ],
+  "/en/sudoku/": [
+    {
+      "heading": "A one-minute check before you enter a digit",
+      "paragraphs": [
+        "Pick an empty square near a nearly finished row. Say the missing digits aloud, then point to the column that crosses your square. Which of those digits can you see there already? Look inside the thick lines around the square and repeat the question for its box. If one possibility survives, switch Notes off and enter it. If two survive, leave both as notes and look for a better opening nearby.",
+        "After a break, try explaining just your last move to yourself. Remembering which row you were scanning is less useful than finding the two clues that ruled out the alternatives. That small reconstruction gives you a reliable place to resume even when the board looks unfamiliar. Try the same reasoning on the next square in that box before you change rows."
+      ]
+    }
+  ],
+  "/en/sudoku/levels/": [
+    {
+      "heading": "A practice plan for your next three levels",
+      "paragraphs": [
+        "Use the first board to notice where you spend time. Perhaps you find an easy opening, place several digits and then keep checking the same corner. Make a mental note of the moment the flow stops. Did you run out of cells with a single candidate, or did you forget to look for a particular digit across an entire box? Choose a lesson that answers that question before opening your next level.",
+        "On the second board, deliberately change your starting point. If you normally work across rows, choose a column with several clues. Track one missing digit through every gap. A successful scan can be as modest as ruling out one position and knowing why. If the technique you practised never appears, finish with the moves the board gives you. A level number alone cannot tell you which deduction to use next.",
+        "For the third board, use the first pause as a review. Count the empty squares in a promising group, name the missing digits and compare that count with your list. If they disagree, start the scan again. After the clear, write down one move you would recognise sooner next time. A note such as “check the bottom box for another seven before filling the middle cell” gives your next session a specific starting habit. You can use the same exercise when revisiting an earlier unlocked puzzle. When you move to a new chapter, keep that habit for the opening scan and add a second one only when it feels familiar."
+      ]
+    }
+  ],
+  "/en/sudoku/techniques/": [
+    {
+      "heading": "Which Sudoku technique should you try next?",
+      "paragraphs": [
+        "Take a square where your notes show two possibilities. You could spend a long time staring at that square and still learn nothing new. Instead, ask what you have actually counted. If you counted the digits that fit one square, you have done a single candidate check. You can now keep the row and change the question. For each of those digits, how many squares in the row could take it? A digit with one possible home gives you a hidden single even though the square itself has several notes.",
+        "If neither count gives you a placement, widen your view to the box. Imagine that every available position for a six inside the box lies along its bottom edge. Slide your finger along that row, past the box border. Any note for six that you meet beyond the border can go. The two positions inside may still be undecided. This is a useful point to pause and see whether removing those notes left a single elsewhere."
+      ]
+    },
+    {
+      "heading": "Build a habit of checking the evidence",
+      "paragraphs": [
+        "For a pair, return to the complete notes of two cells in a shared group. Cover everything else with a piece of paper if you are working on a printout. Can either cell take a third digit? A single extra possibility is enough to stop this particular proof. If both lists are identical and contain exactly two digits, uncover the group and check which other notes can change.",
+        "When choosing a practice exercise, try to predict the form of the answer before looking at the worked solution. Write either “a digit goes here” or “a note disappears here” and give a reason. Then compare the affected squares. Catching a correct elimination that you accidentally treated as a placement is often the most useful part of a practice session. Repeat the explanation after rotating your attention from a row to a column. If the next step is unclear, draw a small circle around the group you used and name the rule it must satisfy."
+      ]
+    }
+  ],
+  "/en/sudoku/techniques/single-candidate/": [
+    {
+      "heading": "Try a naked single with a different set of clues",
+      "paragraphs": [
+        "On a spare piece of paper, draw a square with three little lists beside it. These lists describe an independent practice example. The row already has one, two, four, six, eight and nine. The column already has three and eight. The surrounding box contains five. Assume the remaining spaces are blank. Before you write anything in the square, make a list of the digits the row still needs. Keep that line visible while you work through the other two checks.",
+        "The missing digits in the row are three, five and seven. The column takes three off your list. Seeing eight again changes nothing because the row has already ruled it out. The box removes five, which leaves seven as the only candidate for the square. Try the checks in reverse order. You might need a longer starting list, but the final digit should stay the same."
+      ]
+    },
+    {
+      "heading": "How to catch a missing pencil mark",
+      "paragraphs": [
+        "Now take the five away from the example box. What would you enter? The row and column still exclude exactly the same digits, but the square now allows both five and seven. If you kept only the old note for seven, the cell would look solved even though the evidence had changed. This is why a lone pencil mark deserves one last check against the placed digits.",
+        "On a real Sudoku grid, start again from one through nine whenever your notes look suspicious. Point to a placed digit for each number you cross out. Read the row in one direction and the column in the other, then trace the perimeter of the box and check its centre. If every number disappears, pause and check your earlier entries before continuing. A blank candidate list is a warning that something needs another look. Ask a partner to name the digit you missed and point to the exact square that rules it out. Then compare your original list with the rebuilt version before changing any entries."
+      ]
+    }
+  ],
+  "/en/sudoku/techniques/hidden-single/": [
+    {
+      "heading": "A hidden single you can practise without a board",
+      "paragraphs": [
+        "Imagine a row with four gaps. Call them A, B, C and D from left to right. The missing digits are two, four, six and nine. After checking each crossing column and box you have these complete notes. A allows two and four. B allows two, four and six. C allows four, six and nine. D allows two and six. Write the four lists side by side. None of the gaps has just one candidate, so a search for a single pencil mark would end here.",
+        "Pick a digit and count its appearances. Two can go in A, B or D. Four has three possible positions too, and six can sit in B, C or D. Only nine appears once. Cover C with your finger. Can you still place a nine anywhere in the row? The answer is no, which is enough to assign nine to C. The notes for four and six in C can now be erased."
+      ]
+    },
+    {
+      "heading": "When the same argument stops working",
+      "paragraphs": [
+        "Give D one extra possibility by adding nine to its list. Think of this as a separate exercise with different clues around the row. You now have two homes for nine. Even if C is the first place you noticed, the row cannot tell you which one to choose. On a full board you could check the boxes containing C and D for another restriction, or follow a different digit elsewhere.",
+        "Try teaching the move to another player. Ask them to choose a row, circle every gap and label each one with a reason why the target digit fits or fails. A reason such as “there is a nine above this square” can be checked directly. An empty margin beside a square usually means the scan is unfinished. Finish the entire row before announcing the result. Then swap jobs and try a column where the other player must find the evidence. For a box, agree to read its three short rows in order so neither player skips the middle square. To test whether your explanation is complete, ask your partner to choose the most tempting alternative. Show the clue that rules out that position. If the only reason you can give is that your notes omit the digit, check that square against the actual board once more."
+      ]
+    }
+  ],
+  "/en/sudoku/techniques/locked-candidates/": [
+    {
+      "heading": "Turn a pointing pair on its side",
+      "paragraphs": [
+        "Sketch a box in the top left corner of a blank Sudoku grid. Suppose the only two places for a four in that box are the top and bottom cells of its middle column. Mark both with a small circle. Now follow the column down through the two boxes underneath. All six squares below the original box are outside it. If you see a pencil mark for four in any of those squares, you may remove that mark.",
+        "Try to explain the removal by imagining a four in one of the lower squares. It would block both circled positions at once. That would leave the top left box with nowhere to put its four. The contradiction tells you exactly which marks can go while leaving both circles intact."
+      ]
+    },
+    {
+      "heading": "Does a third position change the result?",
+      "paragraphs": [
+        "Add a possible four in the centre of the original box. The three positions still share the same column, so the elimination holds. Now move that extra possibility one square to the left. A four below the box could coexist with the new position. You have lost the reason for removing those notes. When you try this technique in a live puzzle, check all nine squares before drawing a line through the candidates. Their alignment matters more than the number of circles you draw. For practice, point to one square that loses a note and another square where the note must stay. Explain the difference using the border of the original box."
+      ]
+    }
+  ],
+  "/en/sudoku/techniques/naked-pair/": [
+    {
+      "heading": "Two matching notes in a column",
+      "paragraphs": [
+        "Consider four open squares in a column. The top two each allow only three and eight. The next has three, five and eight, and the last has five and nine. Write both orders for the top two squares on scrap paper. If the first holds three, the second must hold eight. If the first holds eight, the second must hold three. In either arrangement the next square loses both three and eight and must take five. That leaves nine for the final gap in the column."
+      ]
+    },
+    {
+      "heading": "Where the pair can reach",
+      "paragraphs": [
+        "Two squares in a column might also sit inside the same box. In that case check the other squares of the box for the same two notes as well. If the squares lie on opposite sides of a thick horizontal border, they cannot reserve both digits in either box as a pair. Trace the group they actually share before erasing anything.",
+        "For one last check, give the first square an extra candidate of five. The second still shows three and eight, yet the two orders you wrote earlier no longer cover every possibility. Look for another move until that extra candidate has a sound reason to disappear. Repeating this small exercise with the squares drawn across a row can help you spot the same pattern when the board is turned sideways."
+      ]
+    }
+  ],
+  "/en/sudoku/leaderboard/": [
+    {
+      "heading": "Why a faster replay can leave your rank unchanged",
+      "paragraphs": [
+        "Imagine two players have each cleared twelve different levels. The first spent less time on those original clears. The second goes back and finishes the opening puzzle much faster on a second attempt. That replay can be a useful personal milestone while the first player still leads on the campaign measure. To compare the two performances, check which result you are reading and whether the run was a first clear.",
+        "For a shared challenge, agree in advance whether you want to clear one more level or revisit a familiar one. Compare progress after both players finish. This gives a beginner a useful goal even when the quickest times on a public board feel out of reach. Keep separate notes of the two achievements."
+      ]
+    }
+  ]
+}

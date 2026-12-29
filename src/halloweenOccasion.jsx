@@ -1,3 +1,4 @@
+import {Reading} from './reading/Reading.jsx';
 import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
 import { currentLocale, localHref } from './i18n/index.mjs';
 import copy from './halloweenOccasionCopy.json';
@@ -156,6 +157,6 @@ export function HalloweenOccasion({ Link }) {
         <Link to={localHref('/en/for-home/')}>{c.browse}</Link>
       </div>
     </section>
-  </main>;
+  <Reading /></main>;
 }
 

@@ -396,3 +396,42 @@ test('the five reading menus and full localized instructions are present before 
     }
   }
 });
+
+test('localized planning notes appear once on the intended public pages and stay out of other routes', async()=>{
+  const load = async name=>JSON.parse(await readFile(new URL('../src/reading/'+name+'.json',import.meta.url),'utf8'));
+  const routes = await load('routes');
+  const lessons = /^(?:\/en\/(?:guides|occasions|how-it-works|sudoku\/techniques|help\/(?:start|print))\/)/;
+  const copies = {};
+  const revised = new Set();
+  const paragraphs = new Set();
+  for(const page of publicPages){
+    const path = page.path, base = path.replace(/^\/zh\//,'/en/');
+    const locale = path.startsWith('/zh/')?'zh':'en';
+    const group = routes[base];
+    const html = await read(path);
+    const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] || '';
+    assert.equal(html.split('class="pa-reading"').length-1, group?1:0, path);
+    if(!group) continue;
+    assert.ok(page.indexable, path);
+    revised.add(path);
+    const copy = copies[group] ??= await Promise.all(['en','zh'].map(lang=>load(group+'.'+lang)));
+    const blocks = copy[locale==='en'?0:1][base];
+    assert.ok(blocks.length>0,path);
+    assert.deepEqual(copy[0][base].map(b=>b.paragraphs.length),copy[1][base].map(b=>b.paragraphs.length),path);
+    const visible=main.replaceAll('&#x27;',"'").replaceAll('&amp;','&').replaceAll('&quot;','"');
+    for(const {heading,paragraphs:body} of blocks){
+      assert.ok(visible.includes('<h2>'+heading+'</h2>'),path);
+      for(const line of body){
+        assert.ok(visible.includes('<p>'+line+'</p>'),path);
+        assert.ok(!paragraphs.has(line),path+' repeats a paragraph');
+        paragraphs.add(line);
+      }
+    }
+    if(locale==='en'){
+      const prose=Array.from(visible.replace(/<nav\b[\s\S]*?<\/nav>/g,'').matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g),m=>m[1].replace(/<[^>]*>/g,' ')).join(' ');
+      const count=(prose.match(/[a-zA-Z]+(?:[’'-][a-zA-Z]+)*/g)||[]).length;
+      assert.ok(count>=(lessons.test(path)?1000:800),path+' prose count '+count);
+    }
+  }
+  assert.equal(revised.size,2*Object.keys(routes).length);
+});

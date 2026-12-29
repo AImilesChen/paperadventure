@@ -1,0 +1,33 @@
+.pa-reading {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: min(100%, 824px);
+  margin: clamp(32px, 5vw, 64px) auto;
+  padding: 0 clamp(16px, 4vw, 36px);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.pa-reading > section {
+  padding: 26px 0 0;
+  margin: 0;
+  border-top: 1px solid #a7bdb580;
+}
+.pa-reading > section + section { margin-top: 28px; }
+.pa-reading > section > h2 {
+  font-size: clamp(1.27rem, 2.3vw, 1.65rem);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+  color: #183e44;
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+.pa-reading > section > p {
+  font-size: 1.025rem;
+  line-height: 1.78;
+  color: #374c54;
+  max-width: none;
+  margin: 0;
+}
+.pa-reading > section > p + p { margin-top: 1em; }
+:lang(zh) .pa-reading > section > p { line-height: 1.95; }
+@media print { .pa-reading { display: none; } }

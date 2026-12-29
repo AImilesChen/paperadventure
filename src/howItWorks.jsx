@@ -1,3 +1,4 @@
+import {Reading} from './reading/Reading.jsx';
 import { t as translateUi, localHref } from "./i18n/index.mjs";import { useState } from 'react';
 import { ArrowRight, CheckCircle, DownloadSimple, PencilSimple, Sparkle, UsersThree } from '@phosphor-icons/react';
 import './howItWorks.css';
@@ -67,5 +68,5 @@ export function HowItWorksPage({ Link, catalog, checkoutMode }) {
     <section className="how-guide-section how-guide-faq" aria-labelledby="how-guide-faq-title"><div className="how-guide-shell"><div className="how-guide-heading"><span className="eyebrow">{translateUi("GOOD TO KNOW")}</span><h2 id="how-guide-faq-title">{translateUi("Questions before you start.")}</h2></div><div className="how-guide-faq-grid">{questions.map(([question, answer]) => <details key={question}><summary>{translateUi(question)}</summary><p>{translateUi(answer)}</p></details>)}</div><p className="how-guide-support">{translateUi("Need help with an order? ")}<a href="mailto:support@paperadventure.app">{translateUi("Contact Paper Adventure support")}</a>.</p></div></section>
 
     <section className="how-guide-final how-guide-shell"><div><span className="eyebrow">{translateUi("READY WHEN YOU ARE")}</span><h2>{translateUi("Start with a story your group can share.")}</h2><p>{freeReady ? translateUi('You can download the free Celebration trial now, or begin a custom story idea.') : translateUi('Explore the Celebration trial and see the current download options, or begin a custom story idea.')}</p></div><div><Link className="button" to={localHref("/en/samples/")}>{translateUi("Try the free game ")}<ArrowRight size={18} /></Link><Link className="how-guide-text-link" to={localHref("/en/create/")}>{translateUi("Make a custom adventure ")}<ArrowRight size={18} /></Link></div></section>
-  </main>;
+  <Reading /></main>;
 }

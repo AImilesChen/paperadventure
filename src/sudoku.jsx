@@ -1,3 +1,4 @@
+import {Reading} from './reading/Reading.jsx';
 import { t as translateUi, localHref } from "./i18n/index.mjs";import { readEditHistory, writeEditHistory } from './sudoku-history.mjs';
 import SudokuHelp from './sudokuHelp.jsx';
 import SudokuPlayBoard from './sudokuPlayBoard.jsx';
@@ -145,5 +146,5 @@ export default function Sudoku({ Link, route }) {
  {isRanks && <SudokuLeaderboardContent total={total} />}
  {!isRanks && !isLevels && <SudokuGuide total={total} />}
  {local && <p className="sd-local">{translateUi("Local development \xB7 persistent test database. Test accounts and points are separate from production.")}</p>}
- </div></main>;
+ </div><Reading /></main>;
 }

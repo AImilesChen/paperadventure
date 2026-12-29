@@ -16,7 +16,7 @@ test('both Halloween landing pages provide a complete activity plan without priv
   const graph=JSON.parse(s.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   assert.deepEqual(graph.find(x=>x['@type']==='BreadcrumbList').itemListElement.map(x=>x.item),[`https://paperadventure.app/${lang}/`,`https://paperadventure.app/${lang}/for-home/`,`https://paperadventure.app/${lang}/occasions/halloween/`]);
   assert.deepEqual(graph.find(x=>x['@type']==='BreadcrumbList').itemListElement.map(x=>x.name),[c.home,c.family,c.topic]);
-  assert.equal(graph[0].dateModified,'2026-11-26');assert.ok(graph[0].primaryImageOfPage);
+  assert.equal(graph[0].dateModified,'2026-12-29');assert.ok(graph[0].primaryImageOfPage);
   assert.ok(!graph.some(x=>['Product','Event','FAQPage'].includes(x['@type'])));
  }
 });
